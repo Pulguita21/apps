@@ -1,2 +1,5 @@
-# apps
-Guy's apps that work outside Claude
+# Guy's Apps
+
+Small apps that run in the browser and work outside Claude. Each app saves its data only on the device that uses it.
+
+- `tasks/` – Tasks, a to-do list with dates, places and notes.
