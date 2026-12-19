@@ -357,6 +357,7 @@ $('rsf').onchange=async()=>{const f=$('rsf').files[0];$('rsf').value='';if(!f)re
     saveLocal();render();toast('Restored '+ok.length+' task'+(ok.length===1?'':'s'),()=>{tasks=before;saveLocal();render()})}
   catch(e){toast('That file is not a Tasks backup')}};
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 }
 </script>
 </body>
