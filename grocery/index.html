@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Grocery Run">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Grocery Run</title>
+<meta name="description" content="A personal grocery list app with a separate list for each store and a combined view of everything. Each item can carry a photo of the exact product, brand, size, quantity, aisle and price. Shop mode groups items by aisle with large photos, and past trips can be added back with one tap.">
+<style>
+:root{
+  --bg:#f4f7f6; --surface:#ffffff; --surface-2:#eef2f1; --line:#dbe3e1; --ink:#11201c; --ink-2:#4b5b57; --ink-3:#7a8884;
+  --accent:#0e6e62; --accent-ink:#ffffff; --accent-soft:#d9eeea;
+  --good:#127a4a; --bad:#c23b3b; --warn:#a86a00;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948;
+  --grid:rgba(17,32,28,.08);
+  --f-ui:Calibri,Carlito,"Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-num:Calibri,Carlito,"Segoe UI",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1413; --surface:#151d1b; --surface-2:#1b2523; --line:#2a3633; --ink:#e5eeeb; --ink-2:#a9b8b4; --ink-3:#7d8c88;
+  --accent:#3fb3a2; --accent-ink:#06201b; --accent-soft:#183a35;
+  --good:#3fbf7f; --bad:#ef6b6b; --warn:#e0a63a;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300; --s7:#9085e9; --s8:#e66767;
+  --grid:rgba(229,238,235,.08); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1413; --surface:#151d1b; --surface-2:#1b2523; --line:#2a3633; --ink:#e5eeeb; --ink-2:#a9b8b4; --ink-3:#7d8c88;
+  --accent:#3fb3a2; --accent-ink:#06201b; --accent-soft:#183a35;
+  --good:#3fbf7f; --bad:#ef6b6b; --warn:#e0a63a;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300; --s7:#9085e9; --s8:#e66767;
+  --grid:rgba(229,238,235,.08); color-scheme:dark}
+:root.th-light{--bg:#f4f7f6; --surface:#ffffff; --surface-2:#eef2f1; --line:#dbe3e1; --ink:#11201c; --ink-2:#4b5b57; --ink-3:#7a8884; --accent:#0e6e62; --accent-ink:#ffffff; --accent-soft:#d9eeea; --good:#127a4a; --bad:#c23b3b; --warn:#a86a00; --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948; --grid:rgba(17,32,28,.08); color-scheme:light;}
+:root.th-white{--bg:#f4f7f6; --surface:#ffffff; --surface-2:#eef2f1; --line:#dbe3e1; --ink:#11201c; --ink-2:#4b5b57; --ink-3:#7a8884; --accent:#0e6e62; --accent-ink:#ffffff; --accent-soft:#d9eeea; --good:#127a4a; --bad:#c23b3b; --warn:#a86a00; --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948; --grid:rgba(17,32,28,.08); color-scheme:light; --bg:#ffffff; --surface:#ffffff; --surface-2:#f3f5f5; --line:#e0e5e4;}
+:root.th-dark{--bg:#0e1413; --surface:#151d1b; --surface-2:#1b2523; --line:#2a3633; --ink:#e5eeeb; --ink-2:#a9b8b4; --ink-3:#7d8c88; --accent:#3fb3a2; --accent-ink:#06201b; --accent-soft:#183a35; --good:#3fbf7f; --bad:#ef6b6b; --warn:#e0a63a; --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300; --s7:#9085e9; --s8:#e66767; --grid:rgba(229,238,235,.08); color-scheme:dark;}
+:root.th-blue{--bg:#e0eaf6; --surface:#fafbfd; --surface-2:#d6e3f4; --line:#bccfe9; --ink:#0f1c2e; --ink-2:#43536b; --ink-3:#6f7f96; --accent:#2563b8; --accent-ink:#ffffff; --accent-soft:#ccddf3; --good:#127a4a; --bad:#c23b3b; --warn:#a86a00; --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948; --grid:rgba(17,32,28,.08); color-scheme:light;}
+:root.th-green{--bg:#e1eee4; --surface:#fafcfa; --surface-2:#d4e8d9; --line:#bbd9c4; --ink:#10231a; --ink-2:#43594b; --ink-3:#6f8577; --accent:#2f7d46; --accent-ink:#ffffff; --accent-soft:#cae6d3; --good:#127a4a; --bad:#c23b3b; --warn:#a86a00; --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948; --grid:rgba(17,32,28,.08); color-scheme:light;}
+:root.th-red{--bg:#f6e4e3; --surface:#fdfafa; --surface-2:#f2d7d5; --line:#e7c2be; --ink:#2a1513; --ink-2:#5f4643; --ink-3:#8a706d; --accent:#b83a32; --accent-ink:#ffffff; --accent-soft:#f3cfcc; --good:#127a4a; --bad:#c23b3b; --warn:#a86a00; --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948; --grid:rgba(17,32,28,.08); color-scheme:light;}
+:root.th-pink{--bg:#f8e5ed; --surface:#fdfafc; --surface-2:#f4d7e4; --line:#eac2d4; --ink:#2a1220; --ink-2:#5f4552; --ink-3:#8b6f7d; --accent:#c2417c; --accent-ink:#ffffff; --accent-soft:#f5cfdf; --good:#127a4a; --bad:#c23b3b; --warn:#a86a00; --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948; --grid:rgba(17,32,28,.08); color-scheme:light;}
+:root.th-purple{--bg:#ebe6f8; --surface:#fbfafe; --surface-2:#e2daf5; --line:#cfc4ec; --ink:#1d1530; --ink-2:#4f4664; --ink-3:#7a7190; --accent:#6a4bc4; --accent-ink:#ffffff; --accent-soft:#ddd3f6; --good:#127a4a; --bad:#c23b3b; --warn:#a86a00; --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948; --grid:rgba(17,32,28,.08); color-scheme:light;}
+:root.th-yellow{--bg:#fdf5d6; --surface:#fffdf7; --surface-2:#fcf2c7; --line:#ecd98a; --ink:#221b00; --ink-2:#6c623b; --ink-3:#948a5f; --accent:#b88a00; --accent-ink:#ffffff; --accent-soft:#fcefbd; --good:#127a4a; --bad:#c23b3b; --warn:#a86a00; --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948; --grid:rgba(17,32,28,.08); color-scheme:light;}
+:root.th-orange{--bg:#fdecdd; --surface:#fffbf9; --surface-2:#fce5d1; --line:#f9d3af; --ink:#221306; --ink-2:#6b5744; --ink-3:#947e69; --accent:#c75a12; --accent-ink:#ffffff; --accent-soft:#fbe1c8; --good:#127a4a; --bad:#c23b3b; --warn:#a86a00; --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948; --grid:rgba(17,32,28,.08); color-scheme:light;}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.45}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.seg button{border:0;background:none;color:var(--ink-2);font:500 13px var(--f-ui);padding:6px 12px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{border:0;background:none;font:600 14px var(--f-ui);color:var(--ink-3);padding:8px 2px;margin-right:16px;border-bottom:2px solid transparent;cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0;display:flex;flex-direction:column;gap:10px}
+input,select{font:400 14px var(--f-num);color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:7px 9px;min-width:0}
+select{font-family:var(--f-ui)}
+.btn{font:600 13px var(--f-ui);border-radius:7px;padding:8px 14px;cursor:pointer;border:1px solid var(--line);background:var(--surface-2);color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);font-weight:600;background:var(--surface-2);position:sticky;top:0}
+/* Grocery Run on the Money Ledger theme system. Every color below comes from the theme variables above. */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font-family:var(--f-ui);color:inherit}
+/* iPhone zooms the page when a text field under 16px is focused, so fields stay at 16px. */
+input,select,textarea{font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{top:0;padding:calc(10px + env(safe-area-inset-top)) max(4vw,14px) 0}
+.top{display:flex;align-items:center;gap:10px;justify-content:space-between}
+h1{font:700 24px/1.1 var(--f-ui);margin:0;color:var(--ink)}
+.theme{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-3);font-weight:600}
+.theme select{padding:5px 8px;min-height:34px}
+.tabs{margin-top:4px}
+.tabs button{min-height:40px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0 10px;scrollbar-width:none}
+.chips button{flex:none;border:1px solid var(--line);border-radius:7px;padding:8px 14px;min-height:40px;background:var(--surface-2);color:var(--ink-2);font-weight:600;white-space:nowrap}
+.chips button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chips .n{opacity:.75;font-weight:400;margin-left:4px}
+main{padding:14px max(4vw,14px);max-width:760px;margin:0 auto}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.bar .grow{flex:1}
+.pill{border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:7px;padding:7px 14px;min-height:40px;font-weight:600;font-size:14px}
+.pill.on{background:var(--accent-soft);color:var(--ink);border-color:var(--accent)}
+.pill.go{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.prog{height:8px;border-radius:4px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden;margin:4px 0 14px}.prog i{display:block;height:100%;background:var(--good);transition:width .3s}
+h2{font:700 17px/1.2 var(--f-ui);color:var(--ink);margin:18px 0 8px;display:flex;justify-content:space-between;gap:8px}
+h2 small{font:400 14px var(--f-ui);color:var(--ink-3)}
+.aisle{display:inline-block;background:var(--accent);color:var(--accent-ink);font:700 12px var(--f-ui);padding:2px 8px;border-radius:6px;white-space:nowrap}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li.it{display:grid;grid-template-columns:44px var(--ph,64px) minmax(0,1fr);gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px 8px 6px}
+.big li.it{--ph:104px}
+li.done{opacity:.55}li.done .nm{text-decoration:line-through}
+.ck{width:44px;height:44px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center}
+.ck span{width:28px;height:28px;border-radius:50%;border:2px solid var(--accent);display:grid;place-items:center;color:var(--accent-ink);font-weight:800}
+li.done .ck span{background:var(--accent)}
+.ph{width:var(--ph,64px);height:var(--ph,64px);border-radius:7px;background:var(--accent-soft);border:1px solid var(--line);padding:0;overflow:hidden;display:grid;place-items:center;color:var(--accent);font:700 22px var(--f-ui)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.tx{border:0;background:none;text-align:left;padding:0;color:var(--ink)}
+.nm{font-weight:700;font-size:17px;line-height:1.25;color:var(--ink)}
+.big .nm{font-size:19px}
+.compact ul{gap:4px}
+.compact li.it{--ph:36px;grid-template-columns:36px var(--ph) minmax(0,1fr);gap:8px;padding:3px 10px 3px 2px;border-radius:7px}
+.compact .ck{width:36px;height:36px}.compact .ck span{width:22px;height:22px;font-size:12px}
+.compact .ph{border-radius:6px;font-size:15px}
+.compact .tx{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.compact .nm{font-size:15px}
+.compact .mt{font-size:13px;margin:0;gap:2px 8px}
+.compact .note{font-size:13px;margin:0;padding:0 5px}
+.compact h2{margin:12px 0 6px;font-size:15px}
+.mt{color:var(--ink-2);font-size:14px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:2px}
+.note{font-size:14px;margin-top:3px;color:var(--ink);background:var(--accent-soft);border-radius:6px;padding:2px 6px;display:inline-block}
+.empty{text-align:center;padding:40px 16px;color:var(--ink-2)}
+.empty b{display:block;font:700 20px var(--f-ui);color:var(--ink);margin-bottom:6px}
+.add{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom))}
+.add form{display:flex;gap:8px;max-width:760px;margin:0 auto}
+.add input{flex:1;padding:10px 14px;min-height:48px}
+.add button{border:1px solid var(--accent);border-radius:7px;background:var(--accent);color:var(--accent-ink);font-weight:700;padding:0 20px;min-height:48px}
+.sug{max-width:760px;margin:0 auto 8px;display:flex;gap:6px;overflow-x:auto}
+.sug button{flex:none;border:1px solid var(--line);background:var(--accent-soft);color:var(--ink);border-radius:7px;padding:6px 12px;font-weight:600;font-size:14px;min-height:38px}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.pane{background:var(--surface);color:var(--ink);border:1px solid var(--line);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:10px 10px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.pane h3{font:700 20px var(--f-ui);margin:0 0 12px}
+label{display:block;font-size:13px;font-weight:600;color:var(--ink-3);margin:10px 0 4px}
+.f{width:100%;padding:10px 12px;min-height:44px}
+textarea.f{color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.photo{display:flex;gap:12px;align-items:center}
+.photo .ph{--ph:110px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.acts .grow{flex:1}
+.btn{font-size:15px;padding:11px 16px;min-height:44px}
+.btn.p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.btn.d{color:var(--bad)}
+.zoom{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.9);display:none;place-items:center;padding:20px}
+.zoom.open{display:grid}.zoom img{max-width:100%;max-height:80vh;border-radius:10px}.zoom p{color:#fff;font:700 20px var(--f-ui);text-align:center}
+.card{margin-bottom:8px}
+.card .mt{margin:0}
+.card .acts{margin-top:0}
+.scard{flex-direction:row!important;align-items:center;gap:8px}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:7px;z-index:40;display:none;gap:12px;align-items:center;font-weight:600;max-width:92vw}
+.toast.open{display:flex}.toast button{border:0;background:none;color:var(--bg);font-weight:800;text-decoration:underline}
+.sync{font-size:12px;color:var(--ink-3)}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1>Grocery Run</h1>
+    <label class="theme" for="themesel">Theme <select id="themesel"><option value="auto">Auto</option><option value="white">White</option><option value="light">Light Gray</option><option value="dark">Dark</option><option value="red">Red</option><option value="orange">Orange</option><option value="yellow">Yellow</option><option value="green">Green</option><option value="blue">Blue</option><option value="purple">Purple</option><option value="pink">Pink</option></select></label></div>
+  <nav class="tabs" role="tablist"><button role="tab" data-v="list" aria-selected="true">Lists</button><button role="tab" data-v="past" aria-selected="false">Past</button><button role="tab" data-v="stores" aria-selected="false">Stores</button></nav>
+  <div class="chips" id="chips"></div>
+</header>
+<main id="main"><div class="empty"><b>Loading your lists…</b></div></main>
+<div class="add" id="addbar"><div class="sug" id="sug"></div>
+  <form id="addf"><input id="addin" placeholder="Add an item…" autocomplete="off" enterkeyhint="done"><button>Add</button></form></div>
+<div class="sheet" id="sheet"><div class="pane" id="pane"></div></div>
+<div class="zoom" id="zoom"><div><img id="zimg" alt=""><p id="zcap"></p></div></div>
+<div class="toast" id="toast"><span id="tmsg"></span><button id="tundo">Undo</button></div>
+<input type="file" accept="image/*" id="file" hidden>
+<input type="file" accept="application/json,.json" id="rsf" hidden>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+const LS='grocery-run-v1';
+let S={stores:{},items:{},trips:{}};
+let view='list',cur='all',shop=false,compact=false,hideDone=false,undo=null;
+try{const c=JSON.parse(localStorage.getItem(LS)||'null');if(c)S=c}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){toast('Phone storage is full. Remove some photos.')}};
+const kind={s:'stores',i:'items',t:'trips'};
+function put(k,obj){const t=kind[k];S[t][obj.id]=obj;saveLocal();render()}
+function del(k,id){const t=kind[k];delete S[t][id];saveLocal();render()}
+const stores=()=>Object.values(S.stores).sort((a,b)=>(a.order??0)-(b.order??0)||a.name.localeCompare(b.name));
+const items=()=>Object.values(S.items);
+const onList=()=>items().filter(i=>i.on);
+const sName=id=>S.stores[id]?.name||'Any Store';
+const aisleKey=a=>{const m=String(a||'').match(/\d+/);return m?[0,+m[0],a]:a?[1,0,a]:[2,0,'']};
+const money=n=>'$'+(+n).toFixed(2);
+
+function toast(msg,fn){$('#tmsg').textContent=msg;undo=fn;$('#tundo').style.display=fn?'':'none';$('#toast').classList.add('open');clearTimeout(toast.t);toast.t=setTimeout(()=>$('#toast').classList.remove('open'),4500)}
+$('#tundo').onclick=()=>{if(undo)undo();undo=null;$('#toast').classList.remove('open')};
+
+function itemRow(i){
+  const meta=[i.qty&&i.qty!='1'?'× '+esc(i.qty):'',esc(i.brand),esc(i.size),i.price?money(i.price):'',cur==='all'&&!shop?esc(sName(i.store)):''].filter(Boolean).map(x=>`<span>${x}</span>`).join('');
+  return `<li class="it${i.done?' done':''}"><button class="ck" data-ck="${esc(i.id)}" aria-label="Check off ${esc(i.name)}"><span>${i.done?'✓':''}</span></button>
+  <button class="ph" data-zoom="${esc(i.id)}" aria-label="Photo of ${esc(i.name)}">${i.photo?`<img src="${esc(i.photo)}" alt="">`:esc((i.name||'?')[0].toUpperCase())}</button>
+  <button class="tx" data-edit="${esc(i.id)}"><div class="nm">${esc(i.name)}</div><div class="mt">${i.aisle?`<span class="aisle">${esc(i.aisle)}</span>`:''}${meta}</div>${i.notes?`<div class="note">${esc(i.notes)}</div>`:''}</button></li>`}
+
+function renderChips(){
+  const L=onList();const cnt=id=>L.filter(i=>id==='all'||(i.store||'')===id).filter(i=>!i.done).length;
+  const any=L.some(i=>!i.store);
+  $('#chips').innerHTML=view!=='list'?'':[['all','All Stores'],...stores().map(s=>[s.id,s.name]),...(any?[['','Any Store']]:[])].map(([id,n])=>`<button data-chip="${esc(id)}" class="${cur===id?'on':''}">${esc(n)}<span class="n">${cnt(id)}</span></button>`).join('');
+}
+
+function renderList(){
+  let L=onList().filter(i=>cur==='all'||(i.store||'')===cur);
+  const total=L.length,done=L.filter(i=>i.done).length;
+  const est=L.filter(i=>!i.done&&i.price).reduce((a,i)=>a+(+i.price)*(parseFloat(i.qty)||1),0);
+  if(hideDone)L=L.filter(i=>!i.done);
+  let h=`<div class="bar"><button class="pill${shop?' on':''}" id="shopb">${shop?'Shopping Mode On':'Shopping Mode'}</button><button class="pill${compact?' on':''}" id="compb" aria-pressed="${compact}">Compact View</button><button class="pill${hideDone?' on':''}" id="hideb">Hide Checked</button><span class="grow"></span><button class="pill" id="copyb">Copy List</button>${done&&cur!=='all'?`<button class="pill go" id="doneb">Finish Trip</button>`:''}</div>`;
+  if(total)h+=`<div class="mt"><span>${total-done} left of ${total}</span>${est?`<span>About ${money(est)} to go</span>`:''}</div><div class="prog"><i style="width:${total?done/total*100:0}%"></i></div>`;
+  if(!stores().length&&!items().length)return h.replace(/<div class="bar">[\s\S]*?<\/div>/,'')+`<div class="empty"><b>Start With Your Stores</b>Pick the stores you shop at, then add items with a photo of the exact product. Already using Grocery Run in Claude? Go to Stores and tap Restore from backup.<div class="acts" style="justify-content:center">${['Costco','Trader Joe’s','Safeway','Target'].map(n=>`<button class="btn" data-quick="${esc(n)}">+ ${esc(n)}</button>`).join('')}<button class="btn p" data-v="stores">Add Your Own</button></div></div>`;
+  if(!L.length)return h+`<div class="empty"><b>${total?'All Done Here':'Nothing On This List'}</b>${total?'Tap Finish Trip to save it to Past.':'Type below to add an item, or reuse a past trip.'}</div>`;
+  const groups={};
+  if(cur==='all'){for(const i of L)(groups[i.store||'']??=[]).push(i);
+    const order=[...stores().map(s=>s.id),''];
+    for(const sid of order){const g=groups[sid];if(!g)continue;g.sort(sortIt);h+=`<h2>${esc(sName(sid))}<small>${g.filter(i=>!i.done).length} to get</small></h2><ul>${g.map(itemRow).join('')}</ul>`}
+  }else{for(const i of L)(groups[i.aisle||'']??=[]).push(i);
+    const keys=Object.keys(groups).sort((a,b)=>{const x=aisleKey(a),y=aisleKey(b);return x[0]-y[0]||x[1]-y[1]||String(x[2]).localeCompare(y[2])});
+    for(const k of keys){const g=groups[k].sort(sortIt);h+=`<h2>${k?esc(/^\d+$/.test(k)?'Aisle '+k:k):'No Aisle Set'}<small>${g.filter(i=>!i.done).length} to get</small></h2><ul>${g.map(itemRow).join('')}</ul>`}}
+  return h;
+}
+const sortIt=(a,b)=>(a.done-b.done)||(aisleKey(a.aisle)[1]-aisleKey(b.aisle)[1])||a.name.localeCompare(b.name);
+
+function renderPast(){
+  const T=Object.values(S.trips).sort((a,b)=>b.at-a.at);
+  const fav=items().filter(i=>!i.on&&(i.uses||0)>=1).sort((a,b)=>(b.uses||0)-(a.uses||0)).slice(0,12);
+  let h=`<h2>Buy Again<small>Tap to add</small></h2>`;
+  h+=fav.length?`<div class="sug" style="flex-wrap:wrap">${fav.map(i=>`<button data-readd="${esc(i.id)}">+ ${esc(i.name)}</button>`).join('')}</div>`:`<p class="mt">Items you've bought show up here.</p>`;
+  h+=`<h2>Past Trips<small>${T.length}</small></h2>`;
+  if(!T.length)return h+`<div class="empty"><b>No Trips Yet</b>When you finish shopping at a store, tap Finish Trip and the list is saved here to reuse.</div>`;
+  return h+T.map(t=>`<div class="card"><div class="nm">${esc(sName(t.store))}</div><div class="mt"><span>${esc(new Date(t.at).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))}</span><span>${t.ids.length} items</span></div><div class="mt">${t.ids.map(id=>esc(S.items[id]?.name||'')).filter(Boolean).join(', ')}</div><div class="acts" style="margin-top:4px"><button class="btn p" data-reuse="${esc(t.id)}">Add These Again</button><button class="btn d" data-deltrip="${esc(t.id)}">Delete</button></div></div>`).join('');
+}
+
+function renderStores(){
+  return `<h2>Your Stores</h2>${stores().map((s,n)=>`<div class="card scard"><div class="grow nm" style="flex:1">${esc(s.name)}<div class="mt">${onList().filter(i=>i.store===s.id&&!i.done).length} on list</div></div><button class="btn" data-up="${n}" aria-label="Move up">↑</button><button class="btn" data-ren="${esc(s.id)}">Rename</button><button class="btn d" data-dels="${esc(s.id)}">Remove</button></div>`).join('')||'<p class="mt">No stores yet.</p>'}
+  <form id="storef" class="acts"><input class="f grow" id="storein" placeholder="Store name, e.g. Costco" style="flex:1"><button class="btn p">Add Store</button></form>
+  <p class="mt" style="margin-top:20px">Order here is the order stores appear in the combined list.</p>
+  <h2>Backup</h2><p class="sync" id="syncnote">Saved only on this phone. Nothing is sent anywhere.</p>
+  <div class="acts" style="margin-top:6px"><button class="btn" id="bkb">Back Up Lists</button><button class="btn" id="rsb">Restore From Backup</button></div>`;
+}
+
+function render(){
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===view?'true':'false'));
+  if(cur!=='all'&&cur!==''&&!S.stores[cur])cur='all';
+  renderChips();
+  $('#main').classList.toggle('big',shop&&!compact);$('#main').classList.toggle('compact',compact);
+  $('#main').innerHTML=view==='list'?renderList():view==='past'?renderPast():renderStores();
+  $('#addbar').style.display=view==='list'?'':'none';
+  renderSug();
+}
+
+function renderSug(){
+  const q=$('#addin').value.trim().toLowerCase();
+  const pool=items().filter(i=>!i.on&&(!q||i.name.toLowerCase().includes(q))).sort((a,b)=>(b.uses||0)-(a.uses||0)).slice(0,8);
+  $('#sug').innerHTML=pool.map(i=>`<button data-readd="${esc(i.id)}">+ ${esc(i.name)}${i.store&&cur==='all'?' · '+esc(sName(i.store)):''}</button>`).join('');
+}
+$('#addin').oninput=renderSug;
+$('#addf').onsubmit=e=>{e.preventDefault();const n=$('#addin').value.trim();if(!n)return;
+  const ex=items().find(i=>i.name.toLowerCase()===n.toLowerCase()&&(cur==='all'||(i.store||'')===cur));
+  $('#addin').value='';
+  if(ex){put('i',{...ex,on:true,done:false});toast(ex.name+' added back')}
+  else{const it={id:uid(),name:n,store:cur==='all'?(stores()[0]?.id||''):cur,qty:'1',on:true,done:false,uses:0,at:Date.now()};put('i',it);toast(n+' added. Tap it to add a photo.')}};
+
+let editing=null,pendingPhoto;
+function openEdit(id){
+  const i=id?S.items[id]:{id:uid(),name:'',store:cur==='all'?'':cur,qty:'1',on:true,uses:0};
+  editing={...i};pendingPhoto=undefined;
+  $('#pane').innerHTML=`<h3>${id?'Edit Item':'New Item'}</h3>
+  <div class="photo"><button class="ph" id="phb" type="button">${i.photo?`<img src="${esc(i.photo)}" alt="">`:'+'}</button><div><button class="btn p" type="button" id="takeb">${i.photo?'Change Photo':'Add Photo'}</button><div class="mt">Camera or photo library. Snap the exact product, or its shelf tag.</div>${i.photo?'<button class="btn d" type="button" id="rmph" style="margin-top:6px">Remove Photo</button>':''}</div></div>
+  <label for="e_name">What Is It</label><input class="f" id="e_name" value="${esc(i.name)}">
+  <div class="row"><div><label for="e_brand">Brand</label><input class="f" id="e_brand" value="${esc(i.brand)}" placeholder="Kirkland"></div><div><label for="e_size">Size / Variety</label><input class="f" id="e_size" value="${esc(i.size)}" placeholder="2 lb bag, organic"></div></div>
+  <div class="row"><div><label for="e_qty">How Many</label><input class="f" id="e_qty" value="${esc(i.qty)}" inputmode="decimal"></div><div><label for="e_price">Usual Price ($)</label><input class="f" id="e_price" value="${esc(i.price)}" inputmode="decimal" placeholder="4.99"></div></div>
+  <div class="row"><div><label for="e_store">Store</label><select class="f" id="e_store"><option value="">Any store</option>${stores().map(s=>`<option value="${esc(s.id)}"${s.id===i.store?' selected':''}>${esc(s.name)}</option>`).join('')}</select></div><div><label for="e_aisle">Aisle or Section</label><input class="f" id="e_aisle" value="${esc(i.aisle)}" placeholder="12 or Dairy"></div></div>
+  <label for="e_notes">Notes For The Store</label><textarea class="f" id="e_notes" rows="2" placeholder="Green lid, not the low-fat one">${esc(i.notes)}</textarea>
+  <div class="acts"><button class="btn p grow" id="saveb">Save</button>${id?`<button class="btn" id="offb">${i.on?'Remove From List':'Put On List'}</button><button class="btn d" id="delb">Delete</button>`:''}<button class="btn" id="cancelb">Cancel</button></div>`;
+  $('#sheet').classList.add('open');
+  const pick=()=>$('#file').click();$('#takeb').onclick=pick;$('#phb').onclick=pick;
+  if($('#rmph'))$('#rmph').onclick=()=>{pendingPhoto='';$('#phb').innerHTML='+'};
+  const vals=()=>({...editing,name:$('#e_name').value.trim()||editing.name||'Item',brand:$('#e_brand').value.trim(),size:$('#e_size').value.trim(),qty:$('#e_qty').value.trim()||'1',price:$('#e_price').value.replace(/[^\d.]/g,''),store:$('#e_store').value,aisle:$('#e_aisle').value.trim(),notes:$('#e_notes').value.trim(),...(pendingPhoto!==undefined?{photo:pendingPhoto}:{})});
+  $('#saveb').onclick=()=>{put('i',vals());closeSheet()};
+  $('#cancelb').onclick=closeSheet;
+  if(id){$('#offb').onclick=()=>{const v=vals();put('i',{...v,on:!i.on,done:false});closeSheet()};
+    $('#delb').onclick=()=>{const old=S.items[id];del('i',id);closeSheet();toast('Deleted '+old.name,()=>put('i',old))}}
+}
+const closeSheet=()=>{$('#sheet').classList.remove('open');editing=null};
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
+
+$('#file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  const img=new Image();const url=URL.createObjectURL(f);
+  img.onload=()=>{const m=480,sc=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+    pendingPhoto=c.toDataURL('image/jpeg',.7);if($('#phb'))$('#phb').innerHTML=`<img src="${pendingPhoto}" alt="">`};
+  img.onerror=()=>toast('That photo could not be read. Try a JPEG or a screenshot.');img.src=url};
+
+function finishTrip(){
+  const got=onList().filter(i=>i.done&&(i.store||'')===cur);if(!got.length)return;
+  const t={id:uid(),store:cur,at:Date.now(),ids:got.map(i=>i.id)};
+  put('t',t);for(const i of got)put('i',{...i,on:false,done:false,uses:(i.uses||0)+1});
+  toast('Trip saved to Past.')}
+
+function copyList(){
+  const L=onList().filter(i=>!i.done&&(cur==='all'||(i.store||'')===cur));
+  const by={};for(const i of L)(by[i.store||'']??=[]).push(i);
+  const txt=Object.entries(by).map(([s,g])=>sName(s)+'\n'+g.sort(sortIt).map(i=>'- '+[i.qty&&i.qty!='1'?i.qty+'×':'',i.name,i.brand?'('+i.brand+(i.size?', '+i.size:'')+')':i.size?'('+i.size+')':'',i.aisle?'[aisle '+i.aisle+']':'',i.notes?'· '+i.notes:''].filter(Boolean).join(' ')).join('\n')).join('\n\n');
+  if(!txt){toast('Nothing left to copy');return}
+  navigator.clipboard.writeText(txt).then(()=>toast('List copied. Paste it into a text.')).catch(()=>toast('Copy was blocked here'))}
+
+// backup / restore (lists live only on this phone)
+async function backup(){
+  const data=JSON.stringify({app:'grocery-run',v:1,saved:Date.now(),data:S});
+  const name='grocery-run-backup-'+new Date().toISOString().slice(0,10)+'.json',file=new File([data],name,{type:'application/json'});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Grocery Run backup'});return}}catch(e){if(e.name==='AbortError')return}
+  const u=URL.createObjectURL(file),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+$('#rsf').onchange=async()=>{const f=$('#rsf').files[0];$('#rsf').value='';if(!f)return;
+  try{const j=JSON.parse(await f.text());const d=j&&j.data?j.data:j;
+    if(!d||typeof d!=='object'||!(d.stores||d.items))throw 0;
+    const before=JSON.parse(JSON.stringify(S));let n=0;
+    for(const k of ['stores','items','trips'])for(const o of Object.values(d[k]||{}))if(o&&o.id){S[k][o.id]=o;n++}
+    saveLocal();render();toast('Restored '+Object.keys(d.items||{}).length+' items',()=>{S=before;saveLocal();render()})}
+  catch(e){toast('That file is not a Grocery Run backup')}};
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.v){view=d.v;render();window.scrollTo(0,0)}
+  else if(d.chip!==undefined){cur=d.chip;render()}
+  else if(d.ck){const i=S.items[d.ck];put('i',{...i,done:!i.done})}
+  else if(d.edit)openEdit(d.edit);
+  else if(d.zoom){const i=S.items[d.zoom];if(!i.photo){openEdit(i.id);return}$('#zimg').src=i.photo;$('#zcap').textContent=[i.name,i.brand,i.size].filter(Boolean).join(' · ');$('#zoom').classList.add('open')}
+  else if(d.readd){const i=S.items[d.readd];put('i',{...i,on:true,done:false});toast(i.name+' added to '+sName(i.store))}
+  else if(d.reuse){const t=S.trips[d.reuse];let n=0;for(const id of t.ids){const i=S.items[id];if(i){put('i',{...i,on:true,done:false});n++}}view='list';cur=t.store||'';render();toast(n+' items added to '+sName(t.store))}
+  else if(d.deltrip){const t=S.trips[d.deltrip];del('t',t.id);toast('Trip deleted',()=>put('t',t))}
+  else if(d.quick){const n=stores().length;put('s',{id:uid(),name:d.quick,order:n})}
+  else if(d.dels){const s=S.stores[d.dels];del('s',s.id);toast('Removed '+s.name+'. Its items moved to Any store.',()=>put('s',s));for(const i of items().filter(i=>i.store===s.id))put('i',{...i,store:''})}
+  else if(d.ren){const s=S.stores[d.ren];$('#pane').innerHTML=`<h3>Rename Store</h3><input class="f" id="rn" value="${esc(s.name)}"><div class="acts"><button class="btn p grow" id="rnok">Save</button><button class="btn" id="rnc">Cancel</button></div>`;$('#sheet').classList.add('open');$('#rnok').onclick=()=>{const v=$('#rn').value.trim();if(v)put('s',{...s,name:v});closeSheet()};$('#rnc').onclick=closeSheet}
+  else if(d.up){const L=stores(),n=+d.up;if(n>0){L.splice(n-1,0,L.splice(n,1)[0]);L.forEach((s,k)=>{if(s.order!==k)put('s',{...s,order:k})})}}
+  else if(b.id==='shopb'){shop=!shop;if(shop&&compact)setCompact(false);render()}
+  else if(b.id==='compb'){setCompact(!compact);if(compact)shop=false;render()}
+  else if(b.id==='hideb'){hideDone=!hideDone;render()}
+  else if(b.id==='doneb')finishTrip();
+  else if(b.id==='copyb')copyList();
+  else if(b.id==='bkb')backup();
+  else if(b.id==='rsb')$('#rsf').click();
+});
+document.addEventListener('submit',e=>{if(e.target.id!=='storef')return;e.preventDefault();const v=$('#storein').value.trim();if(v)put('s',{id:uid(),name:v,order:stores().length})});
+$('#zoom').onclick=()=>$('#zoom').classList.remove('open');
+
+const THEMES=['auto','white','light','dark','red','orange','yellow','green','blue','purple','pink'];
+function setCompact(v){compact=!!v;try{localStorage.setItem('grocery-run-compact',compact?'1':'0')}catch(e){}}
+try{compact=localStorage.getItem('grocery-run-compact')==='1'}catch(e){}
+function applyTheme(t){if(!THEMES.includes(t))t='auto';const r=document.documentElement;[...r.classList].filter(c=>c.startsWith('th-')).forEach(c=>r.classList.remove(c));if(t!=='auto')r.classList.add('th-'+t);$('#themesel').value=t}
+function lsTheme(){try{return localStorage.getItem('ml-theme')}catch(e){return null}}
+applyTheme(lsTheme()||'auto');
+$('#themesel').onchange=e=>{const t=e.target.value;applyTheme(t);try{localStorage.setItem('ml-theme',t)}catch(err){}render()};
+
+render();
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
