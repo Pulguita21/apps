@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tasks</title>
-<meta name="description" content="A phone-first to-do list app. Add tasks with a due date, a place and a note or comment, cross them off when done, and filter by date or by location. Also has Today, Upcoming, Flagged and Done lists, search, undo and a progress ring. Uses a calm teal ledger palette with a color picker for Light, White, Dark, Blue, Green, Red, Pink and Purple themes. Similar to Apple Reminders or Things.">
+<meta name="description" content="A phone-first to-do list app. Add tasks with a due date, a priority, a place and a note or comment, cross them off when done, and filter by date or by location. Also has Today, Upcoming, Flagged and Done lists, search, undo and a progress ring. Uses a calm teal ledger palette with a color picker for Light, White, Dark, Blue, Green, Red, Pink and Purple themes. Similar to Apple Reminders or Things.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tasks">
@@ -47,7 +47,10 @@ header p{margin:4px 0 0;color:var(--mute);font-size:15px}
 .search{margin:10px 0 10px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:0 12px;height:40px}
 .search input{border:0;background:none;outline:0;flex:1;font-size:16px}
 .search svg{flex:none;opacity:.55}
-.filt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.filt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+@media (max-width:440px){.fsel>svg{display:none}.fsel{padding:0 8px}.fsel select{font-size:14px}}
+.pr{font-weight:700;border-radius:6px;padding:0 7px}.pr.p3{color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent)}.pr.p2{color:var(--flag);background:color-mix(in srgb,var(--flag) 14%,transparent)}.pr.p1{color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,transparent)}
+.chip.pc3[aria-pressed=true]{background:color-mix(in srgb,var(--red) 12%,var(--card));color:var(--red);border-color:var(--red)}.chip.pc2[aria-pressed=true]{background:color-mix(in srgb,var(--flag) 14%,var(--card));color:var(--flag);border-color:var(--flag)}.chip.pc1[aria-pressed=true]{background:color-mix(in srgb,var(--blue) 12%,var(--card));color:var(--blue);border-color:var(--blue)}
 .fsel{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:0 10px;height:44px;position:relative}
 .fsel svg{flex:none;color:var(--mute)}
 .fsel select,.fsel input{border:0;background:none;outline:0;flex:1;font-size:15px;font-weight:600;appearance:none;-webkit-appearance:none;padding-right:16px;width:100%;cursor:pointer}
@@ -76,6 +79,7 @@ header p{margin:4px 0 0;color:var(--mute);font-size:15px}
 <div class="filt">
 <label class="fsel" id="fdBox"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><select id="fDate" aria-label="Filter by date"></select></label>
 <label class="fsel" id="flBox"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><select id="fLoc" aria-label="Filter by location"></select></label>
+<label class="fsel" id="fpriBox"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v10M12 19v1"/></svg><select id="fPri" aria-label="Filter by priority"></select></label>
 <label class="fsel pick on" id="fpBox" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span style="font-size:14px;color:var(--acc);font-weight:600;flex:none">On</span><input type="date" id="fPick" aria-label="Pick a date to filter by"></label>
 </div>
 <div class="fbar" id="fbar" hidden><span id="fsum"></span><button id="fclr">Clear filters</button></div>
@@ -151,6 +155,8 @@ textarea.f{resize:none;height:84px}
 <span class="lbl">Date</span>
 <div class="opts" id="dues"></div>
 <div class="opts"><label class="chip" id="dpick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><input type="date" id="fD" aria-label="Due date"></label><button type="button" class="chip flg" id="fF" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M5 21V4h11l-1.5 4L16 12H7v9z"/></svg>Flag</button></div>
+<span class="lbl">Priority</span>
+<div class="opts" id="pris"></div>
 <span class="lbl">Location</span>
 <div class="fi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><input class="f" id="fL" placeholder="Home, Work, Store…" autocomplete="off" maxlength="60" aria-label="Location"></div>
 <div class="opts locs" id="locs"></div>
@@ -185,7 +191,8 @@ const today=()=>ymd(new Date());
 const dayOf=ms=>ms?ymd(new Date(ms)):'';
 const LS='tasks.v1';
 let tasks={},view='today',editing=null,fDue='',fFlag=false,undoFn=null,tTimer;
-let fDate='any',fPickVal='',fLoc='';
+let fDate='any',fPickVal='',fLoc='',fPri='',fPriV=0;
+const PRI=['None','Low','Medium','High'];
 let showDone=true;try{showDone=localStorage.getItem('tasks.showDone')!=='0'}catch(e){}
 let db=null,col=null,pending=[];
 
@@ -221,7 +228,8 @@ const dateOK=t=>{const d=t.due||'',td=today();switch(fDate){
   case 'week':return d&&d>=td&&d<=weekEnd();case 'later':return d>weekEnd();case 'none':return !d;
   case 'pick':return !fPickVal||d===fPickVal;default:return true}};
 const locOK=t=>!fLoc||(fLoc==='\u0000none'?!locOf(t):locKey(locOf(t))===fLoc);
-const filtersOn=()=>fDate!=='any'||!!fLoc;
+const priOK=t=>!fPri||(fPri==='h'?(t.pri||0)===3:fPri==='m'?(t.pri||0)>=2:fPri==='n'?!(t.pri||0):(t.pri||0)>=1);
+const filtersOn=()=>fDate!=='any'||!!fLoc||!!fPri;
 const allLocs=()=>{const m=new Map();Object.values(tasks).forEach(t=>{const l=locOf(t);if(!l)return;const k=locKey(l);const e=m.get(k)||{name:l,n:0,open:0,last:0};e.n++;if(!t.done)e.open++;e.last=Math.max(e.last,t.created||0);m.set(k,e)});return m};
 
 function renderFilters(){
@@ -230,6 +238,7 @@ function renderFilters(){
   $('fDate').innerHTML=DATEF.map(([k,n])=>`<option value="${k}"${k===fDate?' selected':''}>${n}</option>`).join('');
   const sorted=[...locs.entries()].sort((a,b)=>a[1].name.localeCompare(b[1].name));
   $('fLoc').innerHTML=`<option value="">Any place</option>`+sorted.map(([k,e])=>`<option value="${esc(k)}"${k===fLoc?' selected':''}>${esc(e.name)}${e.open?` (${e.open})`:''}</option>`).join('')+`<option value="\u0000none"${fLoc==='\u0000none'?' selected':''}>No place set</option>`;
+  $('fPri').innerHTML=[['','Any priority'],['h','High'],['m','Medium and up'],['a','Any priority set'],['n','No priority']].map(([k,n])=>`<option value="${k}"${k===fPri?' selected':''}>${n}</option>`).join('');$('fpriBox').classList.toggle('on',!!fPri);
   $('fdBox').classList.toggle('on',fDate!=='any');$('flBox').classList.toggle('on',!!fLoc);
   $('fpBox').hidden=fDate!=='pick';$('fPick').value=fPickVal;
 }
@@ -243,16 +252,16 @@ const CAL='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="c
 const rowHTML=([id,t])=>{const dl=t.done?(t.due?['',dueLabel(t.due)[1]]:''):dueLabel(t.due),l=locOf(t),dn=t.done?doneLabel(t):'';
 return`<div class="row${t.done?' done':''}" data-id="${esc(id)}">
 <button class="chk" data-a="tog" aria-label="${t.done?'Mark not done':'Mark done'}: ${esc(t.title)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="m5 12 5 5L20 7"/></svg></button>
-<div class="body" data-a="edit" role="button" tabindex="0"><span class="t">${esc(t.title)}</span>${dl||l||dn?`<span class="meta">${dl?`<span class="${dl[0]}">${CAL}${esc(dl[1])}</span>`:''}${l?`<span class="lc" data-a="loc" data-l="${esc(locKey(l))}" title="Show only ${esc(l)}">${PIN}${esc(l)}</span>`:''}${dn?`<span style="color:var(--ok);font-weight:600">${esc(dn)}</span>`:''}</span>`:''}${t.notes?`<span class="nt">${esc(t.notes)}</span>`:''}</div>
+<div class="body" data-a="edit" role="button" tabindex="0"><span class="t">${esc(t.title)}</span>${dl||l||dn||t.pri?`<span class="meta">${t.pri?`<span class="pr p${t.pri}">${PRI[t.pri]}</span>`:''}${dl?`<span class="${dl[0]}">${CAL}${esc(dl[1])}</span>`:''}${l?`<span class="lc" data-a="loc" data-l="${esc(locKey(l))}" title="Show only ${esc(l)}">${PIN}${esc(l)}</span>`:''}${dn?`<span style="color:var(--ok);font-weight:600">${esc(dn)}</span>`:''}</span>`:''}${t.notes?`<span class="nt">${esc(t.notes)}</span>`:''}</div>
 ${t.flag?'<svg class="fl" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-label="Flagged"><path d="M5 21V4h11l-1.5 4L16 12H7v9z"/></svg>':''}</div>`};
 
-const sortT=(a,b)=>(a[1].due||'9999')<(b[1].due||'9999')?-1:(a[1].due||'9999')>(b[1].due||'9999')?1:(b[1].flag-a[1].flag)||(a[1].created-b[1].created);
+const sortT=(a,b)=>(a[1].due||'9999')<(b[1].due||'9999')?-1:(a[1].due||'9999')>(b[1].due||'9999')?1:((b[1].pri||0)-(a[1].pri||0))||(b[1].flag-a[1].flag)||(a[1].created-b[1].created);
 const sortDone=(a,b)=>(b[1].doneAt||0)-(a[1].doneAt||0);
 
 function render(){
   renderFilters();
   const all=Object.entries(tasks),q=$('q').value.trim().toLowerCase(),v=VIEWS.find(x=>x.k===view);
-  const passF=([,t])=>dateOK(t)&&locOK(t);
+  const passF=([,t])=>dateOK(t)&&locOK(t)&&priOK(t);
   const filtered=all.filter(passF);
   $('tabs').innerHTML=VIEWS.map(x=>`<button class="tab" data-v="${x.k}" aria-pressed="${x.k===view}"><i style="background:${x.c}">${x.ic}</i><span>${x.n}</span><b>${filtered.filter(([,t])=>countOf(x,t)).length}</b></button>`).join('');
   $('ttl').textContent=q?'Search':v.n;
@@ -262,6 +271,7 @@ function render(){
   $('sub').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})+(tot?` · ${doneToday} of ${tot} done today`:'');
   // filter summary
   const fParts=[];if(fDate!=='any')fParts.push(fDate==='pick'?(fPickVal?'on '+parse(fPickVal).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}):'pick a date'):DATEF.find(d=>d[0]===fDate)[1].toLowerCase());
+  if(fPri)fParts.push({h:'high priority',m:'medium priority and up',a:'with a priority',n:'with no priority'}[fPri]);
   if(fLoc)fParts.push(fLoc==='\u0000none'?'no place set':'at '+(allLocs().get(fLoc)?.name||''));
   $('fbar').hidden=!filtersOn();$('fsum').textContent='Showing tasks '+fParts.join(', ');
 
@@ -284,12 +294,13 @@ function toast(msg,fn){$('tmsg').textContent=msg;undoFn=fn;$('undo').hidden=!fn;
 const DUES=[['Today',()=>today()],['Tomorrow',()=>addDays(1)],['Next week',()=>{const d=new Date();d.setDate(d.getDate()+((8-d.getDay())%7||7));return ymd(d)}],['No date',()=>'']];
 function syncLocs(){const cur=locKey($('fL').value);const list=[...allLocs().values()].sort((a,b)=>b.n-a.n||b.last-a.last).slice(0,8);
   $('locs').innerHTML=list.map(e=>`<button type="button" class="chip" data-loc="${esc(e.name)}" aria-pressed="${locKey(e.name)===cur}">${esc(e.name)}</button>`).join('')}
-function syncSheet(){$('dues').innerHTML=DUES.map(([n,f],i)=>`<button type="button" class="chip" data-d="${i}" aria-pressed="${f()===fDue}">${n}</button>`).join('');$('fD').value=fDue;$('fF').setAttribute('aria-pressed',fFlag);$('save').disabled=!$('fT').value.trim();syncLocs()}
+function syncSheet(){$('dues').innerHTML=DUES.map(([n,f],i)=>`<button type="button" class="chip" data-d="${i}" aria-pressed="${f()===fDue}">${n}</button>`).join('');$('fD').value=fDue;$('fF').setAttribute('aria-pressed',fFlag);$('save').disabled=!$('fT').value.trim();syncLocs();
+  $('pris').innerHTML=PRI.map((n,i)=>`<button type="button" class="chip pc${i}" data-p="${i}" aria-pressed="${i===fPriV}">${n}</button>`).join('')}
 function openSheet(id){editing=id;const t=id?tasks[id]:null;$('fT').value=t?t.title:'';$('fN').value=t?t.notes:'';
   const fl=fLoc&&fLoc!=='\u0000none'?(allLocs().get(fLoc)?.name||''):'';
   $('fL').value=t?locOf(t):fl;
   const fd=fDate==='pick'&&fPickVal?fPickVal:fDate==='tomorrow'?addDays(1):fDate==='today'?today():fDate==='none'?'':null;
-  fDue=t?t.due:fd!==null?fd:(view==='upcoming'?addDays(1):view==='all'?'':today());fFlag=t?t.flag:view==='flagged';
+  fDue=t?t.due:fd!==null?fd:(view==='upcoming'?addDays(1):view==='all'?'':today());fFlag=t?t.flag:view==='flagged';fPriV=t?(t.pri||0):(fPri==='h'?3:fPri==='m'?2:fPri==='a'?1:0);
   $('shT').textContent=t?'Edit task':'New task';$('save').textContent=t?'Done':'Add';$('del').hidden=!t;
   syncSheet();$('scrim').classList.add('on');$('sheet').classList.add('on');$('sheet').scrollTop=0;setTimeout(()=>{if(!t)$('fT').focus()},60)}
 function closeSheet(){$('scrim').classList.remove('on');$('sheet').classList.remove('on');document.activeElement?.blur?.()}
@@ -312,13 +323,14 @@ $('locs').onclick=e=>{const b=e.target.closest('[data-loc]');if(!b)return;$('fL'
 $('dues').onclick=e=>{const b=e.target.closest('[data-d]');if(b){fDue=DUES[b.dataset.d][1]();syncSheet()}};
 $('fD').onchange=()=>{fDue=$('fD').value;syncSheet()};
 $('fF').onclick=()=>{fFlag=!fFlag;syncSheet()};
+$('pris').onclick=e=>{const b=e.target.closest('[data-p]');if(b){fPriV=+b.dataset.p;syncSheet()}};
 $('sheet').onsubmit=e=>{e.preventDefault();const title=$('fT').value.trim();if(!title)return;
   // reuse the existing spelling of a place so "store" and "Store" stay one filter
   let loc=$('fL').value.trim().replace(/\s+/g,' ');const ex=loc&&allLocs().get(locKey(loc));if(ex)loc=ex.name;
   const base=editing?tasks[editing]:{done:false,created:Date.now()};
-  const t={...base,title,notes:$('fN').value.trim(),due:fDue||'',flag:fFlag,loc};
+  const t={...base,title,notes:$('fN').value.trim(),due:fDue||'',flag:fFlag,loc,pri:fPriV};
   const id=editing||nid(),isNew=!editing;put(id,t);closeSheet();
-  if(isNew){const v=VIEWS.find(x=>x.k===view);if(!inView(v,t)||!dateOK(t)||!locOK(t))toast('Added to '+(t.due>today()?'Upcoming':t.due?'Today':'All')+(filtersOn()?' (hidden by filters)':''))}};
+  if(isNew){const v=VIEWS.find(x=>x.k===view);if(!inView(v,t)||!dateOK(t)||!locOK(t)||!priOK(t))toast('Added to '+(t.due>today()?'Upcoming':t.due?'Today':'All')+(filtersOn()?' (hidden by filters)':''))}};
 $('del').onclick=()=>{const id=editing,old=tasks[id];if(!old)return;closeSheet();del(id);toast('Task deleted',()=>put(id,old))};
 
 $('main').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
@@ -336,7 +348,8 @@ $('tabs').onclick=e=>{const b=e.target.closest('[data-v]');if(b){view=b.dataset.
 $('fDate').onchange=()=>{fDate=$('fDate').value;if(fDate==='pick'&&!fPickVal)fPickVal=today();if(fDate!=='any'&&(view==='today'||view==='upcoming'))view='all';render()};
 $('fPick').onchange=()=>{fPickVal=$('fPick').value;render()};
 $('fLoc').onchange=()=>{fLoc=$('fLoc').value;render()};
-$('fclr').onclick=()=>{fDate='any';fLoc='';render()};
+$('fclr').onclick=()=>{fDate='any';fLoc='';fPri='';render()};
+$('fPri').onchange=()=>{fPri=$('fPri').value;render()};
 $('q').oninput=render;
 $('undo').onclick=()=>{if(undoFn)undoFn();undoFn=null;$('toast').classList.remove('on')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();closeTh()}});
@@ -353,7 +366,7 @@ $('rs').onclick=()=>$('rsf').click();
 $('rsf').onchange=async()=>{const f=$('rsf').files[0];$('rsf').value='';if(!f)return;
   try{const j=JSON.parse(await f.text());const inc=j&&j.tasks&&typeof j.tasks==='object'?j.tasks:j;
     const ok=Object.entries(inc).filter(([,t])=>t&&typeof t.title==='string');if(!ok.length)throw 0;
-    const before={...tasks};ok.forEach(([id,t])=>{tasks[id]={title:t.title,due:t.due||'',loc:t.loc||'',notes:t.notes||'',flag:!!t.flag,done:!!t.done,doneAt:+t.doneAt||0,created:+t.created||Date.now()}});
+    const before={...tasks};ok.forEach(([id,t])=>{tasks[id]={title:t.title,due:t.due||'',loc:t.loc||'',notes:t.notes||'',flag:!!t.flag,pri:Math.min(3,Math.max(0,+t.pri||0)),done:!!t.done,doneAt:+t.doneAt||0,created:+t.created||Date.now()}});
     saveLocal();render();toast('Restored '+ok.length+' task'+(ok.length===1?'':'s'),()=>{tasks=before;saveLocal();render()})}
   catch(e){toast('That file is not a Tasks backup')}};
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
