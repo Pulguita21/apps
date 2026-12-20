@@ -104,6 +104,13 @@ header p{margin:4px 0 0;color:var(--mute);font-size:15px}
 .lc{color:var(--acc);font-weight:600;background:var(--accs);border-radius:6px;padding:0 7px;cursor:pointer}
 .nt{display:block;font-size:13px;color:var(--mute);margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere;border-left:2px solid var(--line);padding-left:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .fl{color:var(--flag);flex:none;margin-top:3px}
+.grip{flex:none;width:36px;height:36px;margin:-5px -8px -5px 0;display:grid;place-items:center;color:var(--mute);touch-action:none;cursor:grab;opacity:.8}
+.row.drag{z-index:3;background:var(--card);box-shadow:0 8px 24px rgba(0,0,0,.18);transition:none;animation:none}
+.row.slide{transition:transform .15s}
+.ord{display:flex;align-items:center;gap:6px;margin:0 2px 10px;font-size:14px;color:var(--mute)}
+.ord button{min-height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;color:var(--ink)}
+.ord button[aria-pressed=true]{background:var(--accs);border-color:var(--acc);color:var(--acc)}
+.ord small{margin-left:auto;font-size:13px}
 .sect{font-size:12px;color:var(--mute);margin:22px 2px 8px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
 .sect button{font-size:12px;letter-spacing:.06em;color:var(--acc);font-weight:700;text-transform:uppercase;min-height:32px}
 .empty{text-align:center;padding:44px 20px;color:var(--mute)}
@@ -191,6 +198,8 @@ const today=()=>ymd(new Date());
 const dayOf=ms=>ms?ymd(new Date(ms)):'';
 const LS='tasks.v1';
 let tasks={},view='today',editing=null,fDue='',fFlag=false,undoFn=null,tTimer;
+let sortMode='smart';try{sortMode=localStorage.getItem('tasks.sort')||'smart'}catch(e){}
+const ordOf=t=>t.ord??t.created??0;
 let fDate='any',fPickVal='',fLoc='',fPri='',fPriV=0;
 const PRI=['None','Low','Medium','High'];
 let showDone=true;try{showDone=localStorage.getItem('tasks.showDone')!=='0'}catch(e){}
@@ -253,7 +262,7 @@ const rowHTML=([id,t])=>{const dl=t.done?(t.due?['',dueLabel(t.due)[1]]:''):dueL
 return`<div class="row${t.done?' done':''}" data-id="${esc(id)}">
 <button class="chk" data-a="tog" aria-label="${t.done?'Mark not done':'Mark done'}: ${esc(t.title)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="m5 12 5 5L20 7"/></svg></button>
 <div class="body" data-a="edit" role="button" tabindex="0"><span class="t">${esc(t.title)}</span>${dl||l||dn||t.pri?`<span class="meta">${t.pri?`<span class="pr p${t.pri}">${PRI[t.pri]}</span>`:''}${dl?`<span class="${dl[0]}">${CAL}${esc(dl[1])}</span>`:''}${l?`<span class="lc" data-a="loc" data-l="${esc(locKey(l))}" title="Show only ${esc(l)}">${PIN}${esc(l)}</span>`:''}${dn?`<span style="color:var(--ok);font-weight:600">${esc(dn)}</span>`:''}</span>`:''}${t.notes?`<span class="nt">${esc(t.notes)}</span>`:''}</div>
-${t.flag?'<svg class="fl" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-label="Flagged"><path d="M5 21V4h11l-1.5 4L16 12H7v9z"/></svg>':''}</div>`};
+${sortMode==='mine'&&!t.done&&!$('q').value.trim()?'<span class="grip" data-grip aria-label="Drag to reorder" title="Drag to reorder"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 8h14M5 12h14M5 16h14"/></svg></span>':''}${t.flag?'<svg class="fl" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-label="Flagged"><path d="M5 21V4h11l-1.5 4L16 12H7v9z"/></svg>':''}</div>`};
 
 const sortT=(a,b)=>(a[1].due||'9999')<(b[1].due||'9999')?-1:(a[1].due||'9999')>(b[1].due||'9999')?1:((b[1].pri||0)-(a[1].pri||0))||(b[1].flag-a[1].flag)||(a[1].created-b[1].created);
 const sortDone=(a,b)=>(b[1].doneAt||0)-(a[1].doneAt||0);
@@ -276,15 +285,16 @@ function render(){
   $('fbar').hidden=!filtersOn();$('fsum').textContent='Showing tasks '+fParts.join(', ');
 
   let items=q?filtered.filter(([,x])=>(x.title+' '+x.notes+' '+(x.loc||'')).toLowerCase().includes(q)):filtered.filter(([,x])=>inView(v,x));
-  const open=items.filter(([,x])=>!x.done).sort(sortT),done=items.filter(([,x])=>x.done).sort(sortDone);
+  const open=items.filter(([,x])=>!x.done).sort(sortMode==='mine'?(a,b)=>ordOf(a[1])-ordOf(b[1]):sortT),done=items.filter(([,x])=>x.done).sort(sortDone);
   let html='';
   const doneBlock=(first)=>done.length?`<div class="sect"${first?' style="margin-top:0"':''}><span>Crossed off · ${done.length}</span><button data-a="showdone">${showDone?'Hide':'Show'}</button></div>${showDone?`<div class="list">${done.map(rowHTML).join('')}</div>`:''}`:'';
   if(!items.length){html=`<div class="list"><div class="empty"><b>${q?'No matches':filtersOn()?'Nothing matches these filters':view==='done'?'Nothing finished yet':'All clear'}</b>${q?'Try a different word.':filtersOn()?'Try another date or place, or clear the filters.':view==='done'?'Crossed-off tasks land here.':'Tap New task to add one.'}</div></div>`}
   else if(view==='done'&&!q){html=`<div class="list">${done.map(rowHTML).join('')}</div><div class="bar"><span style="color:var(--mute)">${done.length} completed</span><button data-a="clear">Clear all</button></div>`}
-  else if(view==='all'&&!q&&open.length){const g={},order=[];open.forEach(e=>{const d=e[1].due,k=!d?'No date':d<t?'Overdue':d===t?'Today':d===addDays(1)?'Tomorrow':'Later';if(!g[k]){g[k]=[];order.push(k)}g[k].push(e)});
+  else if(view==='all'&&!q&&open.length&&sortMode!=='mine'){const g={},order=[];open.forEach(e=>{const d=e[1].due,k=!d?'No date':d<t?'Overdue':d===t?'Today':d===addDays(1)?'Tomorrow':'Later';if(!g[k]){g[k]=[];order.push(k)}g[k].push(e)});
     const rank=['Overdue','Today','Tomorrow','Later','No date'];order.sort((a,b)=>rank.indexOf(a)-rank.indexOf(b));
     html=order.map((k,i)=>`<div class="sect"${i?'':' style="margin-top:0"'}><span>${k}</span></div><div class="list">${g[k].map(rowHTML).join('')}</div>`).join('')+doneBlock(false)}
   else html=(open.length?`<div class="list">${open.map(rowHTML).join('')}</div>`:'')+doneBlock(!open.length);
+  if(!q&&view!=='done'&&open.length>1)html=`<div class="ord">Order <button data-a="sort" data-m="smart" aria-pressed="${sortMode==='smart'}">By date</button><button data-a="sort" data-m="mine" aria-pressed="${sortMode==='mine'}">My order</button>${sortMode==='mine'?'<small>Drag ≡ to move</small>':''}</div>`+html;
   $('main').innerHTML=html;
 }
 
@@ -335,6 +345,7 @@ $('del').onclick=()=>{const id=editing,old=tasks[id];if(!old)return;closeSheet()
 
 $('main').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
   if(a==='clear'){const gone=Object.entries(tasks).filter(([,t])=>t.done&&dateOK(t)&&locOK(t));gone.forEach(([id])=>del(id));toast(gone.length+' cleared',()=>gone.forEach(([id,t])=>put(id,t)));return}
+  if(a==='sort'){sortMode=b.dataset.m;try{localStorage.setItem('tasks.sort',sortMode)}catch(e){}render();return}
   if(a==='showdone'){showDone=!showDone;try{localStorage.setItem('tasks.showDone',showDone?'1':'0')}catch(e){}render();return}
   if(a==='loc'){e.stopPropagation();fLoc=b.dataset.l;render();window.scrollTo({top:0,behavior:'smooth'});return}
   const id=b.closest('.row').dataset.id,t=tasks[id];if(!t)return;
@@ -343,6 +354,21 @@ $('main').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=
   row.classList.toggle('done',nt.done);
   // let the cross-off line draw before the task moves to the crossed-off section
   setTimeout(()=>{put(id,nt);if(nt.done)toast('Crossed off',()=>put(id,{...nt,done:false,doneAt:0}))},nt.done?450:0)};
+// drag to reorder (My order). Only the moved task is saved: it gets a number between its new neighbours.
+let drag=null;
+$('main').addEventListener('pointerdown',e=>{const g=e.target.closest('[data-grip]');if(!g)return;e.preventDefault();
+  const row=g.closest('.row');drag={row,list:row.parentElement,y:e.clientY,off:0,id:row.dataset.id};row.classList.add('drag');g.setPointerCapture(e.pointerId)});
+$('main').addEventListener('pointermove',e=>{if(!drag)return;const {row,list}=drag;let dy=e.clientY-drag.y;
+  const nx=row.nextElementSibling,pv=row.previousElementSibling;
+  if(nx&&dy>nx.offsetHeight/2){list.insertBefore(nx,row);drag.y+=nx.offsetHeight;dy-=nx.offsetHeight}
+  else if(pv&&dy<-pv.offsetHeight/2){list.insertBefore(row,pv);drag.y-=pv.offsetHeight;dy+=pv.offsetHeight}
+  row.style.transform=`translateY(${dy}px)`});
+const endDrag=()=>{if(!drag)return;const {row,id}=drag;drag=null;row.classList.remove('drag');row.style.transform='';
+  const t=tasks[id];if(!t)return;const pv=row.previousElementSibling,nx=row.nextElementSibling;
+  const po=pv?.dataset.id&&tasks[pv.dataset.id]?ordOf(tasks[pv.dataset.id]):null,no=nx?.dataset.id&&tasks[nx.dataset.id]?ordOf(tasks[nx.dataset.id]):null;
+  const ord=po!=null&&no!=null?(po+no)/2:po!=null?po+1000:no!=null?no-1000:ordOf(t);
+  if(ord!==ordOf(t))put(id,{...t,ord})};
+$('main').addEventListener('pointerup',endDrag);$('main').addEventListener('pointercancel',endDrag);
 $('main').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.body')){e.preventDefault();e.target.click()}};
 $('tabs').onclick=e=>{const b=e.target.closest('[data-v]');if(b){view=b.dataset.v;$('q').value='';render()}};
 $('fDate').onchange=()=>{fDate=$('fDate').value;if(fDate==='pick'&&!fPickVal)fPickVal=today();if(fDate!=='any'&&(view==='today'||view==='upcoming'))view='all';render()};
