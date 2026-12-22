@@ -177,7 +177,7 @@ textarea.f{resize:none;height:84px}
 .sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .sw button{border:1px solid var(--line);border-radius:10px;padding:12px 6px 10px;display:grid;justify-items:center;gap:6px;font-size:14px;font-weight:600;background:var(--bg)}
 .sw button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);color:var(--acc)}
-.sw i{width:36px;height:36px;border-radius:50%;border:1px solid rgba(0,0,0,.12);display:block}
+.sw i{width:36px;height:36px;flex:none;border-radius:50%;display:block;background-origin:border-box;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
 </style>
 <div class="th" id="thSheet" role="dialog" aria-modal="true" aria-labelledby="thT">
 <div class="grab"></div>
@@ -319,7 +319,7 @@ function closeSheet(){$('scrim').classList.remove('on');$('sheet').classList.rem
 const THEMES=[['auto','Auto','#f4f7f6','#0e1413'],['light','Light','#f4f7f6','#0e6e62'],['white','White','#ffffff','#0e6e62'],['dark','Dark','#0e1413','#3fb3a2'],['blue','Blue','#eef4fb','#2563b8'],['green','Green','#eef7f0','#2f7d46'],['red','Red','#fbf1f0','#b83a32'],['pink','Pink','#fcf1f6','#c2417c'],['purple','Purple','#f5f2fc','#6a4bc4']];
 let theme='auto';try{theme=localStorage.getItem('tasks.theme')||'auto'}catch(e){}
 const applyTheme=()=>{const r=document.documentElement;THEMES.forEach(([k])=>r.classList.remove('th-'+k));if(theme!=='auto')r.classList.add('th-'+theme);
-  $('sw').innerHTML=THEMES.map(([k,n,a,b])=>`<button data-t="${k}" aria-pressed="${k===theme}"><i style="background:linear-gradient(135deg,${a} 50%,${b} 50%)"></i>${n}</button>`).join('')};
+  $('sw').innerHTML=THEMES.map(([k,n,a,b])=>`<button data-t="${k}" aria-pressed="${k===theme}"><i style="background:linear-gradient(135deg,${a} 49.5%,${b} 50.5%)"></i>${n}</button>`).join('')};
 applyTheme();
 const closeTh=()=>{$('thSheet').classList.remove('on');$('scrim').classList.remove('on')};
 $('pal').onclick=()=>{$('thSheet').classList.add('on');$('scrim').classList.add('on')};
