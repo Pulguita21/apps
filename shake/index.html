@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Shake On It</title><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src 'self' data:;manifest-src 'self';worker-src 'self';connect-src 'self' wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884;base-uri 'none';form-action 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="description" content="A workout accountability app for couples, friends or family. Each person sets a weekly workout goal and a stake they owe if they miss, logs each workout, reacts, comments and nudges. Has a week board, workout feed, calendar with recaps, debts and shared treats. Teal ledger look with color themes."><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Shake On It"><meta name="theme-color" content="#0e6e62"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><style>:root{
+  --bg:#f4f7f6; --surface:#ffffff; --surface-2:#eef2f1; --line:#dbe3e1; --ink:#11201c; --ink-2:#4b5b57; --ink-3:#7a8884;
+  --accent:#0e6e62; --accent-ink:#ffffff; --accent-soft:#d9eeea;
+  --good:#127a4a; --bad:#c23b3b; --warn:#a86a00;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948;
+  --grid:rgba(17,32,28,.08);
+  --f-ui:Calibri,Carlito,"Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-num:Calibri,Carlito,"Segoe UI",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1413; --surface:#151d1b; --surface-2:#1b2523; --line:#2a3633; --ink:#e5eeeb; --ink-2:#a9b8b4; --ink-3:#7d8c88;
+  --accent:#3fb3a2; --accent-ink:#06201b; --accent-soft:#183a35;
+  --good:#3fbf7f; --bad:#ef6b6b; --warn:#e0a63a;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300; --s7:#9085e9; --s8:#e66767;
+  --grid:rgba(229,238,235,.08); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1413; --surface:#151d1b; --surface-2:#1b2523; --line:#2a3633; --ink:#e5eeeb; --ink-2:#a9b8b4; --ink-3:#7d8c88;
+  --accent:#3fb3a2; --accent-ink:#06201b; --accent-soft:#183a35;
+  --good:#3fbf7f; --bad:#ef6b6b; --warn:#e0a63a;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300; --s7:#9085e9; --s8:#e66767;
+  --grid:rgba(229,238,235,.08); color-scheme:dark}
+:root.th-light{--bg:#f4f7f6; --surface:#ffffff; --surface-2:#eef2f1; --line:#dbe3e1; --ink:#11201c; --ink-2:#4b5b57; --ink-3:#7a8884; --accent:#0e6e62; --accent-ink:#ffffff; --accent-soft:#d9eeea; --good:#127a4a; --bad:#c23b3b; --warn:#a86a00; --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948; --grid:rgba(17,32,28,.08); color-scheme:light;}
+:root.th-white{--bg:#f4f7f6; --surface:#ffffff; --surface-2:#eef2f1; --line:#dbe3e1; --ink:#11201c; --ink-2:#4b5b57; --ink-3:#7a8884; --accent:#0e6e62; --accent-ink:#ffffff; --accent-soft:#d9eeea; --good:#127a4a; --bad:#c23b3b; --warn:#a86a00; --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948; --grid:rgba(17,32,28,.08); color-scheme:light; --bg:#ffffff; --surface:#ffffff; --surface-2:#f3f5f5; --line:#e0e5e4;}
+:root.th-dark{--bg:#0e1413; --surface:#151d1b; --surface-2:#1b2523; --line:#2a3633; --ink:#e5eeeb; --ink-2:#a9b8b4; --ink-3:#7d8c88; --accent:#3fb3a2; --accent-ink:#06201b; --accent-soft:#183a35; --good:#3fbf7f; --bad:#ef6b6b; --warn:#e0a63a; --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300; --s7:#9085e9; --s8:#e66767; --grid:rgba(229,238,235,.08); color-scheme:dark;}
+:root.th-blue{--bg:#e0eaf6; --surface:#fafbfd; --surface-2:#d6e3f4; --line:#bccfe9; --ink:#0f1c2e; --ink-2:#43536b; --ink-3:#6f7f96; --accent:#2563b8; --accent-ink:#ffffff; --accent-soft:#ccddf3; --good:#127a4a; --bad:#c23b3b; --warn:#a86a00; --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948; --grid:rgba(17,32,28,.08); color-scheme:light;}
+:root.th-green{--bg:#e1eee4; --surface:#fafcfa; --surface-2:#d4e8d9; --line:#bbd9c4; --ink:#10231a; --ink-2:#43594b; --ink-3:#6f8577; --accent:#2f7d46; --accent-ink:#ffffff; --accent-soft:#cae6d3; --good:#127a4a; --bad:#c23b3b; --warn:#a86a00; --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948; --grid:rgba(17,32,28,.08); color-scheme:light;}
+:root.th-red{--bg:#f6e4e3; --surface:#fdfafa; --surface-2:#f2d7d5; --line:#e7c2be; --ink:#2a1513; --ink-2:#5f4643; --ink-3:#8a706d; --accent:#b83a32; --accent-ink:#ffffff; --accent-soft:#f3cfcc; --good:#127a4a; --bad:#c23b3b; --warn:#a86a00; --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948; --grid:rgba(17,32,28,.08); color-scheme:light;}
+:root.th-pink{--bg:#f8e5ed; --surface:#fdfafc; --surface-2:#f4d7e4; --line:#eac2d4; --ink:#2a1220; --ink-2:#5f4552; --ink-3:#8b6f7d; --accent:#c2417c; --accent-ink:#ffffff; --accent-soft:#f5cfdf; --good:#127a4a; --bad:#c23b3b; --warn:#a86a00; --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948; --grid:rgba(17,32,28,.08); color-scheme:light;}
+:root.th-purple{--bg:#ebe6f8; --surface:#fbfafe; --surface-2:#e2daf5; --line:#cfc4ec; --ink:#1d1530; --ink-2:#4f4664; --ink-3:#7a7190; --accent:#6a4bc4; --accent-ink:#ffffff; --accent-soft:#ddd3f6; --good:#127a4a; --bad:#c23b3b; --warn:#a86a00; --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948; --grid:rgba(17,32,28,.08); color-scheme:light;}
+:root.th-yellow{--bg:#fdf5d6; --surface:#fffdf7; --surface-2:#fcf2c7; --line:#ecd98a; --ink:#221b00; --ink-2:#6c623b; --ink-3:#948a5f; --accent:#b88a00; --accent-ink:#ffffff; --accent-soft:#fcefbd; --good:#127a4a; --bad:#c23b3b; --warn:#a86a00; --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948; --grid:rgba(17,32,28,.08); color-scheme:light;}
+:root.th-orange{--bg:#fdecdd; --surface:#fffbf9; --surface-2:#fce5d1; --line:#f9d3af; --ink:#221306; --ink-2:#6b5744; --ink-3:#947e69; --accent:#c75a12; --accent-ink:#ffffff; --accent-soft:#fbe1c8; --good:#127a4a; --bad:#c23b3b; --warn:#a86a00; --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948; --grid:rgba(17,32,28,.08); color-scheme:light;}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--f-ui);overflow-x:clip}
+.wrap{max-width:980px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.bar{display:flex;align-items:center;gap:12px;padding-block:10px 4px}
+.brand{margin-right:auto;font-size:20px;font-weight:700;line-height:1.2}.brand small{display:block;font-size:13px;font-weight:400;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav{display:flex;gap:clamp(10px,4vw,26px)}
+nav button{border:0;background:none;color:var(--ink-2);font:600 15px var(--f-ui);padding:0 1px;min-height:44px;border-bottom:3px solid transparent;cursor:pointer}
+nav button[aria-current=page]{color:var(--ink);border-color:var(--accent)}
+main{padding-block:20px calc(48px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,7vw,40px);line-height:1.08;text-wrap:balance}h2{font-size:19px;line-height:1.25}h3{font-size:16px}
+.sub{color:var(--ink-2);font-size:15px;max-width:66ch}.sm{font-size:14px;color:var(--ink-2)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start}
+.two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.row>.g{flex:1 1 150px}
+.btn{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:600 15px/1.2 var(--f-ui);cursor:pointer}
+.btn.p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.btn.bad{color:var(--bad)}.btn:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.note{background:var(--accent-soft);border-radius:10px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.note>span{flex:1 1 200px}
+.av{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:700;font-size:18px;background:var(--c)}.av.s{width:28px;height:28px;font-size:14px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,1.6vw,12px)}
+.day{display:grid;gap:4px;justify-items:center;border:0;background:none;padding:0;color:var(--ink-2);font:600 13px var(--f-ui)}
+button.day{cursor:pointer}
+.dot{width:100%;max-width:76px;aspect-ratio:1;border-radius:50%;background:var(--surface-2);border:2px solid var(--line);overflow:hidden;display:grid;place-items:center;font-size:18px;font-weight:700;color:var(--ink-2)}
+.dot svg{width:100%;height:100%;object-fit:cover;display:block}.dot.on{border:3px solid var(--c)}.dot.w{border:2px dashed var(--c)}.dot.t{border-color:var(--accent);border-style:dashed}
+.score{font-size:30px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}.score small{font-size:15px;font-weight:400;color:var(--ink-2)}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:14px;font-weight:600;background:var(--surface-2);color:var(--ink)}.pill.y{background:var(--accent-soft)}.pill.n{color:var(--bad)}
+.feed{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.post{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.pic{width:52px;height:52px;border-radius:10px;overflow:hidden;flex:none}.pic svg{width:100%;height:100%;display:block}
+.post .in{padding:12px 14px 14px;display:grid;gap:10px}.post p,.cm p{overflow-wrap:anywhere}
+.em{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:22px;background:var(--surface);color:var(--ink);font:600 15px var(--f-ui);padding:0 8px;cursor:pointer}.em[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.cal b{font-size:13px;color:var(--ink-2)}
+.cd{min-height:52px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:500 14px var(--f-ui);padding:4px 2px;display:grid;align-content:space-between;justify-items:center}button.cd{cursor:pointer}.cd.t{border:2px solid var(--accent)}.cd i{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}.cd u{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.li{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-block:12px;border-top:1px solid var(--line)}.li:first-child{border:0;padding-top:0}.li>.g{flex:1 1 170px;overflow-wrap:anywhere}
+.track{height:12px;border-radius:6px;background:var(--surface-2);overflow:hidden}.track i{display:block;height:100%;background:var(--accent)}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px}.stat b{display:block;font-size:26px;line-height:1.1}.stat span{font-size:14px;color:var(--ink-2)}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);padding:0;width:min(560px,calc(100vw - 20px));max-height:calc(100dvh - 24px);overflow:auto}dialog::backdrop{background:rgb(0 0 0/.5)}
+.sh{padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}.top{display:flex;gap:12px;align-items:center;justify-content:space-between}
+label.f,.f{display:grid;gap:6px;font-weight:600;font-size:15px;border:0;padding:0;margin:0}legend{padding:0;margin-bottom:6px}
+input[type=text],input[type=number],select,textarea{width:100%;min-height:44px;font:16px var(--f-ui);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:44px;padding:6px 14px;border-radius:22px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 15px var(--f-ui);cursor:pointer}.chip[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.sw{width:44px;height:44px;border-radius:50%;border:4px solid var(--surface);background:var(--c);cursor:pointer}.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+#toast{position:fixed;inset:auto 16px calc(16px + env(safe-area-inset-bottom,0px));margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:8px;border:0}
+</style></head><body>
+<header><div class="wrap"><div class="bar"><div class="brand">Shake On It<small id="who">Workout deals with your people</small></div><button class="btn p" id="logbtn" data-a="log" hidden>Log a workout</button></div>
+<nav aria-label="Sections" id="nav" hidden></nav></div></header>
+<main class="wrap" id="main"><p class="sub">Opening your crew…</p></main>
+<dialog id="dlg" aria-labelledby="dt"></dialog><div id="toast" popover="manual" role="status"></div>
+<script>
+{
+const PHONE=true;
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* ---------- dates: a "day" is YYYY-MM-DD local time, a "week" is the day key of its Monday ---------- */
+const pad=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const toD=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)},add=(k,n)=>{const d=toD(k);d.setDate(d.getDate()+n);return key(d)};
+const today=()=>key(new Date()),weekOf=k=>add(k,-((toD(k).getDay()+6)%7));
+const fmt=(k,o)=>toD(k).toLocaleDateString('en-US',o||{month:'short',day:'numeric'}),nice=k=>k===today()?'Today':k===add(today(),-1)?'Yesterday':fmt(k,{weekday:'short',month:'short',day:'numeric'});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8),pl=(n,w)=>n+' '+w+(n===1?'':'s');
+
+/* ---------- state ---------- */
+const COLS=['people','posts','reacts','comments','nudges','treats','paid','crew'];
+const isDay=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&!isNaN(toD(x)),isId=x=>typeof x==='string'&&/^[\w.~:@+-]{1,120}$/.test(x),num=(x,a,b,d)=>Math.min(b,Math.max(a,Math.round(+x)||d)),str=(x,n)=>String(x??'').slice(0,n);
+/* Data from other people is checked before it is used. A bad item is ignored. */
+function clean(c,id,d){if(!d||typeof d!=='object'||!isId(id))return null;const o={...d};
+  if(c==='people'){if(!isDay(o.joined)||!Array.isArray(o.terms)||(o.left&&!isDay(o.left)))return null;o.id=id;o.name=str(o.name,24)||'Someone';o.color=num(o.color,0,5,0);o.terms=o.terms.filter(t=>t&&isDay(t.from)).slice(-200).map(t=>({from:t.from,goal:num(t.goal,1,7,3),stake:str(t.stake,80)}));if(!o.terms.length)return null}
+  else if(c==='posts'){if(!isDay(o.day)||!isId(o.by))return null;o.id=id;o.kind=str(o.kind,20);o.mins=num(o.mins,0,999,0);o.note=str(o.note,200);o.at=+o.at||0}
+  else if(c==='treats'){if(!isDay(o.from)||(o.done&&!isDay(o.done)))return null;o.id=id;o.title=str(o.title,60);o.target=num(o.target,1,52,4)}
+  else if(c==='comments'){o.id=id;o.text=str(o.text,300)}else if(c==='nudges')o.msg=str(o.msg,120);
+  else if(c==='crew'){if(o.name)o.name=str(o.name,30);if(o.spent)o.spent=num(o.spent,0,1e6,0);if(o.rules)o.rules=(Array.isArray(o.rules)?o.rules:[]).filter(x=>x&&isDay(x.from)).map(x=>({from:x.from,type:['each','last','fund'].includes(x.type)?x.type:'each',fee:num(x.fee,1,500,5)}))}
+  return o}
+const blank=()=>Object.fromEntries(COLS.map(c=>[c,{}]));
+let S=blank(),me=null,db=null,demo=false,live=null,mode='load',tab='week',month=today().slice(0,7),sheet=null,draft={},stale=false;
+const COLORS=['#2a78d6','#c2501c','#12805a','#a83a72','#6250d6','#9a6700'];
+const KINDS=['Weights','Run','Walk','Bike','Swim','Yoga','Sport','Class','Other'],EMO=['💪','🔥','👏','😂','❤️'];
+const STAKES=['Buys coffee','Cooks dinner','Does the dishes','Picks up lunch','Gives a massage','Washes the car'];
+const NUDGES=['Shoes on. I believe in you.','Your day is still empty.','I went. Your turn.','I can already taste my winnings.'];
+const TABS=[['week','Week'],['workouts','Workouts'],['calendar','Calendar'],['deals','Deals'],['crew','Crew']];
+
+/* ---------- saving ---------- */
+async function put(c,id,data){if(demo){S[c][id]=data;render();return true}if(PHONE)return Net.write(c,id,data);
+  try{await db.doc(c+'/'+id).set(data);return true}catch(e){toast(e?.code==='quota_exceeded'?'Storage is full. Delete some old workouts first.':e?.code==='invalid_argument'?'You can look but not save here. Ask the owner to invite you as an Editor.':'That did not save. Check your connection and try again.');return false}}
+async function del(c,id){if(demo){delete S[c][id];render();return true}if(PHONE)return Net.write(c,id,null);try{await db.doc(c+'/'+id).delete();return true}catch(e){toast('That was not deleted. Try again.');return false}}
+
+/* ---------- rules of the game ---------- */
+const at=(hist,w)=>{let r=(hist||[])[0];for(const h of hist||[])if(h.from<=w)r=h;return r||{}};
+const everyone=()=>Object.values(S.people).filter(p=>p&&p.id&&p.joined&&Array.isArray(p.terms)).sort((a,b)=>(a.id===me?-1:b.id===me?1:a.joined<b.joined?-1:1));
+const crew=()=>everyone().filter(p=>!p.left),others=()=>crew().filter(p=>p.id!==me),P=id=>S.people[id]||{name:'Someone',color:0},col=p=>COLORS[(p.color|0)%6];
+const counts=p=>p.type!=='promise'||p.status==='yes';
+const postsOf=(id,a,b)=>Object.values(S.posts).filter(p=>p.by===id&&p.day>=a&&p.day<=b);
+/* One workout counts per day. A first week that started after Monday can be won but not lost. */
+function week(p,w){const end=add(w,6),inn=weekOf(p.joined)<=w&&!(p.left&&weekOf(p.left)<=w),ps=postsOf(p.id,w,end),n=new Set(ps.filter(counts).map(x=>x.day)).size,t=at(p.terms,w),goal=t.goal||3;
+  const pend=ps.some(x=>x.type==='promise'&&x.status==='wait'),hit=n>=goal,over=today()>end,free=p.joined>w&&weekOf(p.joined)===w;
+  return{inn,n,goal,stake:t.stake||'',hit,pend,over,state:!inn?'out':hit?'hit':!over?'open':pend?'wait':free?'free':'miss'}}
+function weeksSince(w){const r=[];for(let x=w,e=weekOf(today()),i=0;x<=e&&i<600;x=add(x,7),i++)r.push(x);return r}
+const runOf=states=>{let r=0,best=0;for(const s of states){if(s==='hit')r++;else if(s==='miss')r=0;best=Math.max(best,r)}return{now:r,best}};
+const streak=p=>runOf(weeksSince(weekOf(p.joined)).map(w=>week(p,w).state));
+function togetherWeek(w){const s=everyone().map(p=>week(p,w).state).filter(x=>x!=='out');if(!s.length||s.every(x=>x==='free'))return'free';return s.includes('miss')?'miss':s.includes('open')||s.includes('wait')?'open':'hit'}
+const firstWeek=()=>everyone().map(p=>weekOf(p.joined)).sort()[0]||weekOf(today());
+const together=from=>runOf(weeksSince(from||firstWeek()).map(togetherWeek));
+const rule=w=>{const c=S.crew.main;return c?.rules?at(c.rules,w):{type:'each',fee:5}};
+/* Who owes for a finished week: everyone who missed, or only whoever finished furthest behind. */
+function owed(w){const r=rule(w);let m=everyone().map(p=>({p,...week(p,w)})).filter(x=>x.state==='miss');
+  if(r.type==='last'&&m.length){const lo=Math.min(...m.map(x=>x.n/x.goal));m=m.filter(x=>x.n/x.goal===lo)}
+  return m.map(x=>({...x,w,id:w+'~'+x.p.id,fund:r.type==='fund',fee:+r.fee||0,paid:S.paid[w+'~'+x.p.id]}))}
+const allOwed=()=>weeksSince(firstWeek()).filter(w=>w<weekOf(today())).reverse().flatMap(owed);
+
+/* ---------- phone version: everything is kept on this phone, and phones in the crew swap scrambled copies ---------- */
+const Net=(()=>{
+const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const KEY='soi.v1',AB='ABCDEFGHJKMNPQRSTUVWXYZ23456789',enc=new TextEncoder(),dec=new TextDecoder(),sid=uid();
+const rnd=n=>{let o='';while(o.length<n)for(const b of crypto.getRandomValues(new Uint8Array(n)))if(b<248&&o.length<n)o+=AB[b%31];return o};
+const tidy=s=>String(s||'').toUpperCase().replace(/^.*JOIN=/,'').replace(/[^A-Z0-9]/g,''),pretty=c=>c.match(/.{1,4}/g).join('-'),okCode=c=>c.length===20&&[...c].every(x=>AB.includes(x));
+let L={me:'p'+rnd(15),code:'',docs:{},keep:false,seen:{}},room=null,lines=[],online={},saveErr=false,retT=0,sent={};
+/* docs: "collection/id" -> {v: the item, or null once deleted, t: time of the change, d: who changed it}. Newest change wins. */
+function merge(o){let n=0;for(const [k,x] of Object.entries(o||{})){const i=k.indexOf('/'),c=k.slice(0,i),id=k.slice(i+1);if(!COLS.includes(c)||!isId(id)||!x||!Number.isFinite(x.t)||x.t>Date.now()+864e5)continue;
+    const cur=L.docs[k],d=str(x.d,40);if(cur&&(cur.t>x.t||cur.t===x.t&&cur.d>=d))continue;const v=x.v===null?null:clean(c,id,x.v);if(x.v!==null&&!v)continue;L.docs[k]={v,t:x.t,d};n++}return n}
+function rebuild(){const N=blank();for(const [k,x] of Object.entries(L.docs))if(x.v){const i=k.indexOf('/');N[k.slice(0,i)][k.slice(i+1)]=x.v}if(demo){live.S=N}else{S=N;me=L.me}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(L));saveErr=false}catch(e){saveErr=true}return !saveErr}
+function show(){rebuild();if(demo)return;if(sheet){if(sheet==='post')pinfo()}else render()}
+function write(c,id,v){const k=c+'/'+id,cur=L.docs[k],old=cur;L.docs[k]={v:v===null?null:clean(c,id,v),t:Math.max(Date.now(),(cur?.t||0)+1),d:L.me};
+  if(!save()){if(old)L.docs[k]=old;else delete L.docs[k];toast('This phone could not save that. Its storage may be full or turned off.');return false}
+  rebuild();if(!sheet||sheet==='post')render();send('docs',{docs:{[k]:L.docs[k]}});retain();return true}
+const digest=()=>{let n=0,h=0;for(const [k,x] of Object.entries(L.docs)){n++;let a=x.t%1e9;for(let i=0;i<k.length;i++)a=(a*31+k.charCodeAt(i))%2147483647;h=(h+a)%2147483647}return n+':'+h};
+
+/* scrambling: the key is made from the crew code, which only travels in the invite */
+async function mkRoom(code){const raw=await crypto.subtle.importKey('raw',enc.encode(code),'PBKDF2',false,['deriveKey']),key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:enc.encode('shake-on-it-v1'),iterations:100000,hash:'SHA-256'},raw,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  const h=new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode('soi1-topic:'+code))),base='soi1/'+[...h].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,32);
+  return{code,base,async seal(o){const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(o)))),r=new Uint8Array(12+ct.length);r.set(iv);r.set(ct,12);return r},
+    async open(u){return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},key,u.slice(12))))}}}
+/* tiny MQTT client: passes messages through a public relay, reconnects by itself */
+function dial(url,topics,onMsg,onUp){let ws,buf=new Uint8Array(0),ping,dead=false,up=false,wait=2000,again;
+  const s2=t=>{const b=enc.encode(t);return[b.length>>8,b.length&255,...b]},pkt=(h,b)=>{const l=[];let n=b.length;do{let d=n%128;n=Math.floor(n/128);if(n)d|=128;l.push(d)}while(n);const o=new Uint8Array(1+l.length+b.length);o[0]=h;o.set(l,1);o.set(b,1+l.length);return o},tx=p=>{try{if(ws.readyState===1)ws.send(p)}catch(e){}};
+  const open=()=>{if(dead)return;try{ws=new WebSocket(url,'mqtt')}catch(e){return}const w=ws;w.binaryType='arraybuffer';buf=new Uint8Array(0);
+    w.onopen=()=>tx(pkt(0x10,new Uint8Array([...s2('MQTT'),4,2,0,40,...s2('soi_'+uid())])));
+    w.onmessage=e=>{if(w!==ws)return;const nb=new Uint8Array(buf.length+e.data.byteLength);nb.set(buf);nb.set(new Uint8Array(e.data),buf.length);buf=nb;
+      for(;;){if(buf.length<2)return;let m=1,len=0,i=1,d;do{if(i>=buf.length)return;d=buf[i++];len+=(d&127)*m;m*=128}while(d&128);if(buf.length<i+len)return;const type=buf[0]>>4,q=buf[0]>>1&3,b=buf.slice(i,i+len);buf=buf.slice(i+len);
+        if(type===2){if(b[1]){w.close();return}up=true;wait=2000;topics.forEach((t,j)=>tx(pkt(0x82,new Uint8Array([0,j+1,...s2(t),0]))));clearInterval(ping);ping=setInterval(()=>tx(new Uint8Array([0xC0,0])),25000);onUp()}
+        else if(type===3){const tl=b[0]<<8|b[1];onMsg(dec.decode(b.slice(2,2+tl)),b.slice(2+tl+(q?2:0)))}}};
+    w.onclose=()=>{if(w!==ws)return;up=false;clearInterval(ping);if(!dead)again=setTimeout(open,wait=Math.min(60000,wait*1.6));if(!demo&&!sheet&&tab==='crew')render()}};
+  open();
+  return{get up(){return up},pub(t,p,keep){const h=s2(t),b=new Uint8Array(h.length+p.length);b.set(h);b.set(p,h.length);tx(pkt(keep?0x31:0x30,b))},redial(){clearTimeout(again);wait=2000;const o=ws;ws=null;up=false;try{o?.close()}catch(e){}open()},end(){dead=true;clearTimeout(again);clearInterval(ping);try{ws.close()}catch(e){}}}}
+async function send(k,o){const R=room;if(!R||!lines.some(l=>l.up))return;const p=await R.seal({f:sid,u:L.me,k,...o});if(R===room)for(const l of lines)l.pub(R.base+'/m',p)}
+function sendAll(){const e=Object.entries(L.docs);for(let i=0;i<e.length;i+=150)send('docs',{docs:Object.fromEntries(e.slice(i,i+150))})}
+/* only when this phone has the catch-up switch on: leave one scrambled copy at the relay. Switched off, it is replaced with nothing. */
+function retain(now){clearTimeout(retT);retT=setTimeout(async()=>{const R=room;if(!R)return;let p=new Uint8Array(0);if(L.keep){const cut=add(today(),-100);p=await R.seal({f:sid,u:L.me,k:'docs',kept:1,docs:Object.fromEntries(Object.entries(L.docs).filter(([k,x])=>!k.startsWith('posts/')||!x.v||x.v.day>=cut))})}if(R===room)for(const l of lines)l.pub(R.base+'/r/'+L.me,p,true)},now?0:1200)}
+async function got(R,buf){if(!buf.length||R!==room)return;let m;try{m=await R.open(buf)}catch(e){return}if(R!==room||m.f===sid)return;const u=str(m.u,40);
+  if(!m.kept&&u!==L.me){online[u]=Date.now();L.seen[u]=Date.now()}
+  if(m.k==='docs'){if(merge(m.docs)){save();show();retain()}else if(!sheet&&!demo&&tab==='crew')render()}
+  else if(m.k==='here'&&m.g!==digest()){const k=m.f+m.g+digest();if((sent[k]=(sent[k]||0)+1)<=3){sendAll();if(!m.r)send('here',{g:digest(),r:1})}}}
+async function connect(){lines.forEach(l=>l.end());lines=[];room=null;if(!L.code)return;const code=L.code,R=await mkRoom(code);if(L.code!==code)return;room=R;
+  lines=BROKERS.map(b=>dial(b,[R.base+'/m',R.base+'/r/+'],(t,p)=>got(R,p),()=>{send('here',{g:digest()});retain(1);if(!demo&&!sheet&&tab==='crew')render()}))}
+setInterval(()=>{if(!document.hidden)send('here',{g:digest()})},15000);
+let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>4000)lines.forEach(l=>l.redial())});
+/* the app open twice on one phone */
+addEventListener('storage',e=>{if(e.key!==KEY)return;if(!e.newValue){location.reload();return}try{const n=JSON.parse(e.newValue);if(n.me!==L.me||n.code!==L.code){location.reload();return}L.keep=n.keep;if(merge(n.docs))show()}catch(x){}});
+
+const link=()=>location.origin+location.pathname+'#join='+L.code,ios=/iPhone|iPad|iPod/.test(navigator.userAgent),app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const status=()=>{const o=others();if(!lines.some(l=>l.up))return'Not connected right now. Everything is still saved on this phone.';if(!o.length)return'Connected. Waiting for someone to join.';return o.map(p=>esc(p.name)+(Date.now()-(online[p.id]||0)<40000?': connected now':L.seen[p.id]?': last connected '+new Date(L.seen[p.id]).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):': not connected yet')).join('<br>')};
+return{write,
+ensure(){if(!L.code){L.code=rnd(20);save();connect()}},
+note:()=>saveErr?'<p class="note">This browser is not letting the app save. Turn off private browsing, or nothing will be kept.</p>':'',
+joinHtml:()=>L.code?'':'<button class="btn" data-a="code">I have an invite code</button>',
+startNote:()=>(L.code?`<p class="note">You're using an invite. Ask the person who sent it to open the app too, so your phones can connect. <button class="btn" data-a="dropcode">Use a different code</button></p>`:'')+(ios&&!app?`<section class="card"><h2>On iPhone, do this first</h2><ol style="margin:0;padding-left:20px"><li>Tap Share in Safari, then Add to Home Screen.</li><li>Open Shake On It from your Home Screen.</li><li>Set up your deal there.</li></ol><p class="sm">Safari can erase a website's saved info after a week without a visit. The Home Screen app keeps its own copy.</p>${L.code?'<div><button class="btn" data-a="copycode">Copy the invite code to paste there</button></div>':''}</section>`:''),
+crewHtml:()=>`<div class="two"><section class="card"><h2>Invite someone</h2><p class="sub">They don't need an account. Send them the link, or have them type this code.</p><p style="font-size:20px;font-weight:700">${L.code?pretty(L.code):'Made when you join'}</p><div class="row"><button class="btn p" data-a="sharelink">Send invite link</button><button class="btn" data-a="copycode">Copy code</button></div><p class="sm">Treat the code like a house key. Anyone who has it can see and change your crew's info, and it can't be cancelled. Room for ${Math.max(0,6-crew().length)} more.</p></section>
+  <section class="card"><h2>Syncing</h2><p class="sub">${status()}</p><p class="sm">Phones swap updates when they have the app open at the same time.</p><label class="row" style="cursor:pointer"><input type="checkbox" id="keep" ${L.keep?'checked':''} style="width:24px;height:24px;flex:none;accent-color:var(--accent)"><span class="g"><b>Let others catch up when my app is closed</b></span></label><p class="sm">This leaves a scrambled copy of your crew's info on a free public message relay. Only phones with your crew code can unscramble it. The relay can drop it at any time.</p></section>
+  <section class="card"><h2>Backup</h2><p class="sm">If you lose this phone or clear its browser, this copy is gone. A backup file brings it back. Keep the file private, because it holds your info and crew code.</p><div class="row"><button class="btn" data-a="savefile">Save a backup</button><button class="btn" data-a="restore">Restore a backup</button></div></section>
+  <section class="card"><h2>Your privacy</h2><p class="sm">Your names, goals, workouts, notes and comments are kept on your crew's phones. There are no accounts, photos, location or ads. Updates are scrambled before they leave your phone. The two public relays that pass them along (EMQX and HiveMQ) can see your internet address and when you connect, but not what you wrote.</p>`,
+sheets:{code(){return shell('Join with a code',`<label class="f">Invite code<input type="text" id="f_code" maxlength="200" autocapitalize="characters" autocomplete="off" value="${esc(draft.code)}" placeholder="ABCD-EFGH-JKMN-PQRS-TUVW"></label><button type="button" class="btn p" id="save" data-a="savecode">Join</button>`)}},
+actions:{code(){open('code',{})},
+savecode(){keep();const c=tidy(draft.code);if(!okCode(c))return toast('That code does not look right. It has 20 letters and numbers.');L.code=c;save();connect();close();toast('Code saved')},
+dropcode(){if(Object.keys(L.docs).length)return Net.actions.wipe();L.code='';L.docs={};save();connect();show()},
+async copycode(){try{await navigator.clipboard.writeText(pretty(L.code));toast('Code copied')}catch(e){toast('Copy did not work. Write the code down instead.')}},
+async sharelink(){if(navigator.share){try{await navigator.share({title:'Shake On It',text:'Join my workout deal',url:link()});return}catch(e){if(e.name==='AbortError')return}}try{await navigator.clipboard.writeText(link());toast('Link copied. Send it only to the person you trust.')}catch(e){toast('Use the code instead')}},
+async savefile(){const f=new File([JSON.stringify({app:'shake-on-it',v:1,me:L.me,code:L.code,docs:L.docs})],'shake-on-it-backup-'+today()+'.json',{type:'application/json'});if(ios&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Backup saved')},
+restore(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{try{const j=JSON.parse(await i.files[0].text());if(j.app!=='shake-on-it'||!okCode(j.code)||!isId(j.me))throw 0;if(L.code&&L.code!==j.code&&me&&S.people[me])return toast('That backup is from a different crew. Erase this copy first.');L.me=j.me;L.code=j.code;merge(j.docs);save();connect();show();toast('Backup restored')}catch(e){toast('That is not a Shake On It backup')}};i.click()},
+wipe(){open('sure',{q:"Erase this phone's copy?",why:"This removes the crew and all its workouts from this phone. Other phones keep theirs. Without a backup or the crew code you can't get it back.",yes:'Erase it',go(){L.keep=false;const R=room;if(R)for(const l of lines)l.pub(R.base+'/r/'+L.me,new Uint8Array(0),true);setTimeout(()=>{try{localStorage.removeItem(KEY)}catch(e){}location.replace(location.pathname)},300)}})}},
+start(){try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&isId(j.me)){const d=j.docs;L={me:j.me,code:okCode(j.code||'')?j.code:'',docs:{},keep:!!j.keep,seen:j.seen||{}};merge(d)}}catch(e){}
+  const h=location.hash.match(/^#join=([\w-]+)/i);if(h){const c=tidy(h[1]);history.replaceState(null,'',location.pathname+location.search);if(okCode(c)&&c!==L.code){if(L.docs['people/'+L.me]?.v&&!L.docs['people/'+L.me].v.left)setTimeout(()=>toast('You are already in a crew on this phone. Erase it first to join another.'),300);else{L.code=c;L.docs={}}}}
+  save();mode='on';rebuild();render();connect();try{navigator.storage?.persist?.()}catch(e){}
+  document.addEventListener('change',e=>{if(e.target.id==='keep'){L.keep=e.target.checked;save();retain(1);toast(L.keep?'Catch-up is on':'Catch-up is off. The copy is being removed.')}});
+  if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}}
+})();
+/* ---------- pictures ---------- */
+const ART={Weights:'<path d="M100 150h200" stroke="#fff" stroke-width="14"/><path d="M110 100v100M290 100v100" stroke="#fff" stroke-width="30"/><path d="M78 118v64M322 118v64" stroke="#fff" stroke-width="20"/>',
+Run:'<path d="M0 300 180 120h40l180 180z" fill="#fff" opacity=".28"/><path d="M200 135v18M200 175v28M200 230v46" stroke="#fff" stroke-width="9"/><circle cx="292" cy="74" r="34" fill="#fff"/>',
+Walk:'<path d="M0 230 90 140l70 60 90-110 150 140v70H0z" fill="#fff" opacity=".35"/><path d="M0 262c90-40 150 30 230-4s120-10 170-22" stroke="#fff" stroke-width="12" fill="none"/><circle cx="88" cy="74" r="28" fill="#fff"/>',
+Bike:'<g fill="none" stroke="#fff" stroke-width="11"><circle cx="122" cy="188" r="56"/><circle cx="282" cy="188" r="56"/><path d="M122 188l46-82h88l26 82M168 106l36 82 52-82M204 188h-82M150 92h36M256 106l-8-26h30"/></g>',
+Swim:'<g fill="none" stroke="#fff" stroke-width="13"><path d="M30 170q42-36 85 0t85 0 85 0 85 0"/><path d="M30 218q42-36 85 0t85 0 85 0 85 0" opacity=".6"/></g><circle cx="262" cy="106" r="27" fill="#fff"/><path d="M110 140l72-46 50 42" stroke="#fff" stroke-width="20" fill="none"/>',
+Yoga:'<circle cx="200" cy="78" r="28" fill="#fff"/><path d="M200 112v74M200 134l-74 46M200 134l74 46M200 190l-88 34h176z" stroke="#fff" stroke-width="18" fill="#fff"/>',
+Sport:'<circle cx="200" cy="150" r="86" fill="none" stroke="#fff" stroke-width="11"/><path d="M200 64v172M114 150h172M140 90q56 60 0 120M260 90q-56 60 0 120" fill="none" stroke="#fff" stroke-width="8"/>',
+Class:'<g fill="#fff"><circle cx="200" cy="96" r="26"/><circle cx="112" cy="124" r="20"/><circle cx="288" cy="124" r="20"/><path d="M158 220q0-82 42-82t42 82zM80 220q0-62 32-62t32 62zM256 220q0-62 32-62t32 62z"/></g>',
+Other:'<path d="M140 154l42 42 84-94" fill="none" stroke="#fff" stroke-width="24"/>'};
+const art=(k,c)=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><rect width="400" height="300" fill="${c}"/><circle cx="330" cy="40" r="150" fill="#fff" opacity=".09"/>${ART[k]||ART.Other}</svg>`;
+const pic=p=>art(p.kind,col(P(p.by)));
+const av=(p,s)=>`<span class="av ${s?'s':''}" style="--c:${col(p)}" aria-hidden="true">${esc([...(p.name||'?')][0].toUpperCase())}</span>`;
+/* ---------- screens ---------- */
+const dayName=i=>['M','T','W','T','F','S','S'][i];
+function strip(p,w){const T=today();return'<div class="days">'+[0,1,2,3,4,5,6].map(i=>{const d=add(w,i),ps=postsOf(p.id,d,d),x=ps.find(counts)||ps.find(q=>q.status==='wait');
+  if(x)return`<button class="day" data-a="post" data-id="${esc(x.id)}" aria-label="${esc(p.name)}, ${fmt(d,{weekday:'long'})}: ${counts(x)?'worked out':'waiting for a yes'}"><span class="dot ${counts(x)?'on':'w'}" style="--c:${col(p)}">${counts(x)?pic(x):'?'}</span>${dayName(i)}</button>`;
+  return`<span class="day"><span class="dot ${d===T?'t':''}"></span>${dayName(i)}</span>`}).join('')+'</div>'}
+function headline(){const w=weekOf(today()),mine=week(P(me),w),o=others(),left=Math.max(0,mine.goal-mine.n),days=7-((toD(today()).getDay()+6)%7),behind=o.filter(p=>!week(p,w).hit);
+  if(left)return left>days?`${pl(left,'workout')} to go and ${pl(days,'day')} left`:`${pl(left,'workout')} to go by Sunday`;
+  return !o.length?'You hit your goal this week':behind.length?`You're done. ${behind.length===1?behind[0].name+' is not':'Some of the crew are not'}`:'Everyone hit their goal this week'}
+function vWeek(){const w=weekOf(today()),out=[];
+  for(const n of Object.values(S.nudges))if(n.to===me&&!n.seen)out.push(`<div class="note"><span><b>${esc(P(n.from).name)} nudged you:</b> ${esc(n.msg)}</span><button class="btn" data-a="seen" data-id="${esc(n.from+'~'+n.to)}">Got it</button></div>`);
+  for(const p of Object.values(S.posts))if(p.type==='promise'&&p.status==='wait'&&p.by!==me)out.push(`<div class="note"><span><b>${esc(P(p.by).name)} gives their word</b> on this one: ${esc(p.kind)}, ${nice(p.day)}. ${esc(p.note)}</span><button class="btn p" data-a="vote" data-v="yes" data-id="${esc(p.id)}">Count it</button><button class="btn" data-a="vote" data-v="no" data-id="${esc(p.id)}">Not this time</button></div>`);
+  const r=rule(w),tg=together().now;
+  return out.join('')+`<div><h1>${esc(headline())}</h1><p class="sub">${fmt(w)} to ${fmt(add(w,6))}${tg?`. ${pl(tg,'week')} in a row ${others().length?'together':'so far'}`:''}.</p></div>`+
+  crew().map(p=>{const s=week(p,w),k=streak(p).now;return`<section class="card"><div class="row">${av(p)}<div class="g"><h2>${esc(p.name)}</h2><span class="sm">${s.hit?'Safe this week':r.type==='fund'?`Miss it: $${+r.fee||0} into the fund`:s.stake?'If missed: '+esc(s.stake):'No stake set'}</span></div>${k>1?`<span class="pill y">${k}-week streak</span>`:''}<span class="score">${s.n}<small> of ${s.goal}</small></span></div>${strip(p,w)}${p.id!==me&&!s.hit?`<div class="row"><button class="btn" data-a="nudge" data-id="${esc(p.id)}">Nudge ${esc(p.name)}</button></div>`:''}</section>`}).join('')+
+  (others().length?'':`<section class="card"><h2>It's just you so far</h2><p class="sub">You can use this solo. To make deals with someone, invite them from the Crew tab.</p><div class="row"><button class="btn" data-a="tab" data-v="crew">How to invite someone</button></div></section>`)}
+const byNew=(a,b)=>b.day<a.day?-1:b.day>a.day?1:b.at-a.at;
+function reactRow(p){return'<div class="row">'+EMO.map(e=>{const rs=Object.values(S.reacts).filter(r=>r.post===p.id&&r.e===e),mine=rs.some(r=>r.by===me);return`<button class="em" aria-pressed="${mine}" aria-label="React ${e}, ${rs.length} so far" data-a="react" data-e="${e}" data-id="${esc(p.id)}">${e}${rs.length?' '+rs.length:''}</button>`}).join('')+'</div>'}
+const tag=p=>p.type!=='promise'?'':p.status==='yes'?'<span class="pill y">Word accepted</span>':p.status==='no'?'<span class="pill n">Not counted</span>':'<span class="pill">Waiting for a yes</span>';
+const meta=p=>`${esc(p.kind)}${p.mins?', '+(+p.mins|0)+' min':''}. ${nice(p.day)}`;
+let feedN=24;
+function vWorkouts(){const ps=Object.values(S.posts).sort(byNew);if(!ps.length)return`<h1>No workouts yet</h1><p class="sub">Your first one lands here for the crew to see.</p>`;
+  return`<h1>${pl(ps.length,'workout')} so far</h1><div class="feed">`+ps.slice(0,feedN).map(p=>{const c=Object.values(S.comments).filter(x=>x.post===p.id).length;return`<article class="post"><div class="in"><div class="row"><span class="pic">${pic(p)}</span><div class="g"><b>${esc(P(p.by).name)}</b><br><span class="sm">${meta(p)}</span></div>${tag(p)}</div>${p.note?`<p>${esc(p.note)}</p>`:''}${reactRow(p)}<div><button class="btn" data-a="post" data-id="${esc(p.id)}">${c?pl(c,'comment'):'Comment'}</button></div></div></article>`}).join('')+'</div>'+(ps.length>feedN?'<div><button class="btn" data-a="more">Show older workouts</button></div>':'')}
+function stats(p,a,b){const ps=postsOf(p.id,a,b).filter(counts),k={};let m=0;for(const x of ps){k[x.kind]=(k[x.kind]||0)+1;m+=+x.mins||0}const top=Object.entries(k).sort((x,y)=>y[1]-x[1])[0];
+  return{days:new Set(ps.map(x=>x.day)).size,mins:m,top:top?.[0]||'None yet'}}
+function vCalendar(){const a=month+'-01',d=toD(a),off=(d.getDay()+6)%7,len=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),b=month+'-'+pad(len),T=today(),cells=[];
+  for(let i=0;i<off;i++)cells.push('<span></span>');
+  for(let i=1;i<=len;i++){const k=month+'-'+pad(i),who=everyone().filter(p=>postsOf(p.id,k,k).some(counts)),u=who.map(p=>`<u style="--c:${col(p)}"></u>`).join('');
+    cells.push(who.length?`<button class="cd ${k===T?'t':''}" data-a="dayview" data-v="${k}" aria-label="${fmt(k)}: ${esc(who.map(p=>p.name).join(' and '))}">${i}<i>${u}</i></button>`:`<span class="cd ${k===T?'t':''}">${i}</span>`)}
+  const y=month.slice(0,4),rows=crew().map(p=>({p,...stats(p,a,b),yr:stats(p,y+'-01-01',y+'-12-31').days,best:streak(p).best})),max=Math.max(...rows.map(r=>r.days)),lead=rows.filter(r=>r.days===max&&max>0);
+  return`<div class="top"><button class="btn" data-a="mon" data-v="-1" aria-label="Previous month">Back</button><h2>${d.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</h2><button class="btn" data-a="mon" data-v="1" aria-label="Next month" ${month>=T.slice(0,7)?'disabled':''}>Next</button></div>
+  <div class="cal">${[0,1,2,3,4,5,6].map(i=>`<b>${dayName(i)}</b>`).join('')}${cells.join('')}</div>
+  <h2>${rows.length>1&&lead.length===1?esc(lead[0].p.name)+' led the month':rows.length>1&&lead.length>1?'Tied at the top':'Month recap'}</h2><div class="two">${rows.map(r=>`<section class="card"><div class="row">${av(r.p,1)}<h3>${esc(r.p.name)}</h3></div><div class="stat"><div><b>${r.days}</b><span>workout days</span></div><div><b>${r.mins}</b><span>minutes logged</span></div><div><b>${r.yr}</b><span>days in ${y}</span></div><div><b>${r.best}</b><span>best week streak</span></div></div><p class="sm">Most often: ${esc(r.top)}</p></section>`).join('')}</div>`}
+function vDeals(){const w=weekOf(today()),r=rule(w),os=allOwed(),open=os.filter(o=>!o.paid&&!o.fund),done=os.filter(o=>o.paid&&!o.fund),fund=os.filter(o=>o.fund).reduce((a,o)=>a+o.fee,0)-Object.values(S.crew).filter(x=>x.spent).reduce((a,x)=>a+x.spent,0),solo=!others().length;
+  const line=o=>`<div class="li">${av(o.p,1)}<div class="g"><b>${esc(o.p.name)}: ${esc(o.stake||'no stake was set')}</b><br><span class="sm">Week of ${fmt(o.w)}, ${o.n} of ${o.goal}</span></div>${o.paid?'<span class="pill y">Settled</span>':o.p.id!==me||solo?`<button class="btn" data-a="paid" data-id="${esc(o.id)}">Mark settled</button>`:'<span class="pill">Your turn to pay up</span>'}</div>`;
+  const ts=Object.values(S.treats).sort((a,b)=>b.at-a.at).map(t=>{const u=together(t.from),n=Math.min(t.target,u.best>=t.target?t.target:u.now),won=u.best>=t.target||t.done;return`<div class="li"><div class="g"><b>${esc(t.title)}</b><br><span class="sm">${t.done?'Enjoyed '+fmt(t.done):won?'Earned. Go enjoy it.':`${n} of ${pl(t.target,'week')} in a row`}</span><div class="track" style="margin-top:8px"><i style="width:${won?100:n/t.target*100}%"></i></div></div>${won&&!t.done?`<button class="btn p" data-a="treatdone" data-id="${esc(t.id)}">Enjoyed it</button>`:''}<button class="btn" data-a="treatdel" data-id="${esc(t.id)}" aria-label="Remove ${esc(t.title)}">Remove</button></div>`}).join('');
+  return`<h1>${open.length?pl(open.length,'debt')+' to settle':'All settled up'}</h1><div class="two"><section class="card"><h2>This week's stakes</h2><div>${crew().map(p=>{const s=week(p,w);return`<div class="li">${av(p,1)}<div class="g"><b>${esc(p.name)}</b><br><span class="sm">${r.type==='fund'?'$'+(+r.fee||0)+' into the fund':esc(s.stake||'No stake set')}</span></div><span class="pill ${s.hit?'y':''}">${s.hit?'Safe':s.n+' of '+s.goal}</span></div>`}).join('')}</div><p class="sm">${{each:'Anyone who misses their goal owes their own stake.',last:'If anyone misses, whoever finished furthest behind pays.',fund:'Every miss adds to the shared fund.'}[r.type]||''}</p><div class="row"><button class="btn" data-a="terms">Change my goal or stake</button><button class="btn" data-a="rules">Change who pays</button></div></section>
+  <section class="card"><h2>Treats to earn together</h2><p class="sm">Pick a reward and how many weeks in a row everyone has to hit their goal.</p>${ts?`<div>${ts}</div>`:''}<div><button class="btn p" data-a="treat">Add a treat</button></div></section>
+  ${fund>0||r.type==='fund'?`<section class="card"><h2>Crew fund: $${Math.max(0,fund)}</h2><p class="sm">This only keeps count. No money moves through the app.</p>${fund>0?'<div><button class="btn" data-a="spend" data-v="'+fund+'">We spent it, reset to $0</button></div>':''}</section>`:''}
+  <section class="card"><h2>Who owes what</h2>${open.length||done.length?`<div>${open.map(line).join('')}${done.slice(0,10).map(line).join('')}</div>`:'<p class="sub">Nobody has missed a week. Debts show up here after Sunday.</p>'}</section></div>`}
+function vCrew(){const c=crew();return`<h1>${esc(S.crew.main?.name||'Your crew')}</h1><section class="card"><div>${c.map(p=>{const s=streak(p),t=at(p.terms,weekOf(today()));return`<div class="li">${av(p)}<div class="g"><b>${esc(p.name)}${p.id===me?' (you)':''}</b><br><span class="sm">${pl(t.goal,'workout')} a week. Best streak: ${pl(s.best,'week')}</span></div>${p.id===me?'<button class="btn" data-a="profile">Edit</button>':''}</div>`}).join('')}</div><div class="row"><button class="btn" data-a="rename">Name the crew</button></div></section>
+  ${PHONE?Net.crewHtml():`<div class="two"><section class="card"><h2>Invite someone</h2><ol style="margin:0;padding-left:20px"><li>They need their own Claude account.</li><li>Press Share on this page and enter their email.</li><li>Choose Editor, so they can save workouts.</li><li>They open the link and set their own deal.</li></ol><p class="sm">Only invite people you trust. An Editor sees every workout and comment here and can also change this page. Leave the public link off to keep the crew to people you chose. Room for ${Math.max(0,6-c.length)} more.</p></section>
+  <section class="card"><h2>Your privacy</h2><p class="sm">Everything you post is seen by the people you invite and nobody else. The app has no photos and never asks for your location. What is saved is your names, goals, workouts, notes and comments.</p>`}<label class="f">Color theme<select id="theme">${THEMES.map(t=>`<option value="${t}" ${t===theme?'selected':''}>${t==='auto'?'Match my device':t[0].toUpperCase()+t.slice(1)}</option>`).join('')}</select></label><div class="row"><button class="btn bad" data-a="leave">Leave this crew</button>${PHONE?'<button class="btn bad" data-a="wipe">Erase this phone\'s copy</button>':''}</div></section></div>`}
+function vJoin(){const c=crew(),full=c.length>=6;return`<div><h1>Work out, or pay up</h1><p class="sub">Pick how many workouts you'll do each week and what you owe if you miss. Log each workout so your people can see it.</p></div>
+  <div class="card" style="padding:0;overflow:hidden"><div style="display:grid;grid-template-columns:repeat(4,1fr)">${['Run','Weights','Yoga','Bike'].map((k,i)=>`<div style="aspect-ratio:1">${art(k,COLORS[i]).replace('<svg','<svg style="width:100%;height:100%;display:block"')}</div>`).join('')}</div></div>
+  ${full?'<p class="note">This crew already has 6 people, which is the limit.</p>':`${c.length?`<p class="note">Already in: ${esc(c.map(p=>p.name).join(', '))}</p>`:''}<div class="row"><button class="btn p" data-a="join">Set up my deal</button>${PHONE?Net.joinHtml():''}<button class="btn" data-a="demo">Look at an example first</button></div>`}${PHONE?Net.startNote():''}`}
+
+/* ---------- pop-up sheets ---------- */
+const dlg=$('#dlg'),val=id=>($('#'+id)?.value||'').trim();
+const chips=(name,list,cur)=>`<div class="chips">${list.map(([v,l])=>`<button type="button" class="chip" data-a="chip" data-k="${name}" data-v="${esc(v)}" aria-pressed="${String(cur)===String(v)}">${esc(l)}</button>`).join('')}</div>`;
+const shell=(t,b)=>`<form class="sh" method="dialog"><div class="top"><h2 id="dt">${t}</h2><button type="button" class="btn" data-a="close">Close</button></div>${b}</form>`;
+const goalF=()=>`<div class="f">Workouts each week${chips('goal',[1,2,3,4,5,6,7].map(n=>[n,n]),draft.goal)}</div>`;
+const stakeF=()=>`<label class="f">If I miss, I owe<input type="text" id="f_stake" maxlength="80" value="${esc(draft.stake)}" placeholder="Buys coffee"></label><div class="chips">${STAKES.map(s=>`<button type="button" class="chip" data-a="stake" data-v="${s}">${s}</button>`).join('')}</div>`;
+const whoF=()=>`<label class="f">Name your crew will see<input type="text" id="f_name" maxlength="24" value="${esc(draft.name)}" autocomplete="nickname"></label><div class="f">Your color<div class="chips">${COLORS.map((c,i)=>`<button type="button" class="sw" style="--c:${c}" data-a="chip" data-k="color" data-v="${i}" aria-label="Color ${i+1}" aria-pressed="${draft.color==i}"></button>`).join('')}</div></div>`;
+const SHEETS={...(PHONE?Net.sheets:{}),
+log(){const e=draft.edit,late=draft.day!==today();return shell(e?'Edit workout':'Log a workout',(e?'':`<div class="f">When${chips('day',[0,1,2,3,4,5,6].map(i=>add(today(),-i)).filter(d=>d>=weekOf(P(me).joined)).map(d=>[d,nice(d)]),draft.day)}</div>`)+
+  (late&&!e&&others().length?`<p class="note">For an earlier day you give your word, and someone in the crew decides if it counts.</p>`:'')+
+  `<div class="f">What did you do?${chips('kind',KINDS.map(k=>[k,k]),draft.kind)}</div><label class="f">Minutes, if you know<input type="number" id="f_mins" inputmode="numeric" min="1" max="999" value="${esc(draft.mins)}"></label><label class="f">Note<input type="text" id="f_note" maxlength="200" value="${esc(draft.note)}"></label><button type="button" class="btn p" id="save" data-a="savelog">${e?'Save changes':late&&others().length?'Give my word':'Post it'}</button>`)},
+join(){return shell('Set up my deal',whoF()+goalF()+stakeF()+'<p class="sm">If you start partway through a week, that first week can only help you.</p><button type="button" class="btn p" id="save" data-a="savejoin">Shake on it</button>')},
+profile(){return shell('Edit my details',whoF()+'<button type="button" class="btn p" id="save" data-a="saveprofile">Save</button>')},
+terms(){return shell('My goal and stake',goalF()+stakeF()+`<p class="note">Changes start Monday, ${fmt(add(weekOf(today()),7))}, so nobody can dodge this week's deal.</p><button type="button" class="btn p" id="save" data-a="saveterms">Save</button>`)},
+rules(){return shell('Who pays when someone misses?',chips('type',[['each','Each person who misses'],['last','Only whoever is last'],['fund','Misses go in a fund']],draft.type)+(draft.type==='fund'?`<label class="f">Dollars per miss<input type="number" id="f_fee" inputmode="numeric" min="1" max="500" value="${esc(draft.fee)}"></label><p class="sm">The app only keeps count. No money moves.</p>`:'')+`<p class="note">This starts Monday, ${fmt(add(weekOf(today()),7))}, for the whole crew.</p><button type="button" class="btn p" id="save" data-a="saverules">Save</button>`)},
+treat(){return shell('Add a treat',`<label class="f">What do you get?<input type="text" id="f_title" maxlength="60" value="${esc(draft.title)}" placeholder="Fancy dinner out"></label><div class="f">Weeks in a row${chips('target',[2,3,4,6,8,12].map(n=>[n,n]),draft.target)}</div><p class="sm">Counting starts with this week.</p><button type="button" class="btn p" id="save" data-a="savetreat">Add it</button>`)},
+rename(){return shell('Name the crew',`<label class="f">Crew name<input type="text" id="f_crew" maxlength="30" value="${esc(draft.crew)}"></label><button type="button" class="btn p" id="save" data-a="savecrew">Save</button>`)},
+nudge(){return shell('Nudge '+esc(P(draft.to).name),`<p class="sm">They'll see it the next time they open the app.</p><div class="chips">${NUDGES.map(n=>`<button type="button" class="chip" data-a="stakeN" data-v="${esc(n)}">${n}</button>`).join('')}</div><label class="f">Message<input type="text" id="f_msg" maxlength="120" value="${esc(draft.msg)}"></label><button type="button" class="btn p" id="save" data-a="savenudge">Send nudge</button>`)},
+sure(){return shell(esc(draft.q),`<p>${esc(draft.why)}</p><div class="row"><button type="button" class="btn bad" id="save" data-a="yes">${esc(draft.yes)}</button><button type="button" class="btn" data-a="close">Keep it</button></div>`)},
+day(){const ps=Object.values(S.posts).filter(p=>p.day===draft.day&&counts(p));return shell(fmt(draft.day,{weekday:'long',month:'long',day:'numeric'}),`<div class="feed">${ps.map(p=>`<div class="post"><div class="in"><div class="row"><span class="pic">${pic(p)}</span><div class="g"><b>${esc(P(p.by).name)}</b><br><span class="sm">${esc(p.kind)}</span></div><button type="button" class="btn" data-a="post" data-id="${esc(p.id)}">Open</button></div></div></div>`).join('')}</div>`)},
+post(){const p=S.posts[draft.id];if(!p)return shell('Workout','<p>This workout was deleted.</p>');return shell(esc(P(p.by).name),`<div id="pinfo"></div><label class="f">Add a comment<input type="text" id="f_c" maxlength="300" value="${esc(draft.c)}"></label><button type="button" class="btn p" id="save" data-a="savecomment">Send comment</button>${p.by===me?`<div class="row"><button type="button" class="btn" data-a="editpost">Edit</button><button type="button" class="btn bad" data-a="delpost">Delete</button></div>`:''}`)}};
+/* Live updates only touch the part of an open workout that nobody types in. */
+function pinfo(){const el=$('#pinfo'),p=S.posts[draft.id];if(!el||!p)return;const cs=Object.values(S.comments).filter(c=>c.post===p.id).sort((a,b)=>a.at-b.at);
+  el.innerHTML=`<div style="display:grid;gap:12px"><div class="row"><span class="pic">${pic(p)}</span><span class="g">${meta(p)}</span>${tag(p)}</div>${p.note?`<p style="overflow-wrap:anywhere">${esc(p.note)}</p>`:''}${reactRow(p)}${cs.map(c=>`<div class="row cm">${av(P(c.by),1)}<p class="g"><b>${esc(P(c.by).name)}</b> ${esc(c.text)}</p>${c.by===me?`<button type="button" class="btn" data-a="delc" data-id="${esc(c.id)}" aria-label="Delete comment">Delete</button>`:''}</div>`).join('')}</div>`}
+const FIELDS={f_code:'code',f_stake:'stake',f_name:'name',f_mins:'mins',f_note:'note',f_fee:'fee',f_title:'title',f_crew:'crew',f_msg:'msg',f_c:'c'};
+const keep=()=>{for(const [i,k] of Object.entries(FIELDS)){const e=$('#'+i);if(e)draft[k]=e.value}};
+function open(n,d){if(d)draft=d;sheet=n;dlg.innerHTML=SHEETS[n]();if(!dlg.open)dlg.showModal();if(n==='post')pinfo()}
+function close(){sheet=null;draft={};if(dlg.open)dlg.close();render()}
+dlg.addEventListener('cancel',e=>{e.preventDefault();close()});
+dlg.addEventListener('submit',e=>{e.preventDefault();$('#save')?.click()});
+let tt;function toast(m){const t=$('#toast');t.textContent=m;try{t.hidePopover();t.showPopover()}catch(e){}clearTimeout(tt);tt=setTimeout(()=>{try{t.hidePopover()}catch(e){}},4000)}
+
+/* ---------- drawing ---------- */
+function render(){const inn=me&&S.people[me]&&!S.people[me].left,ready=mode==='on'||demo;$('#nav').hidden=$('#logbtn').hidden=!(ready&&inn);
+  $('#who').textContent=ready&&inn?(S.crew.main?.name||crew().map(p=>p.name).join(' and ')):'Workout deals with your people';
+  $('#nav').innerHTML=TABS.map(([k,l])=>`<button data-a="tab" data-v="${k}" ${k===tab?'aria-current="page"':''}>${l}</button>`).join('');
+  const top=(PHONE&&!demo?Net.note():'')+(demo?'<div class="note"><span><b>This is an example.</b> Sam and Alex are made up, and nothing you do here is saved.</span><button class="btn p" data-a="undemo">Leave the example</button></div>':'')+(stale&&!demo?'<p class="note">Having trouble reaching your saved workouts. This may be out of date.</p>':'');
+  $('#main').innerHTML=top+(!ready?mode==='load'?'<p class="sub">Opening your crew…</p>':`<h1>Can't open your crew here</h1><p class="sub">Your workouts are saved in Claude, so open this page while signed in to claude.ai or the Claude app.</p><div><button class="btn" data-a="demo">Look at an example</button></div>`:!inn?vJoin():{week:vWeek,workouts:vWorkouts,calendar:vCalendar,deals:vDeals,crew:vCrew}[tab]());
+  if(sheet==='post')pinfo()}
+
+/* ---------- actions ---------- */
+const nextWeek=()=>add(weekOf(today()),7);
+function newTerms(p,t){const w=nextWeek();return[...p.terms.filter(x=>x.from<w),{from:w,...t}]}
+const A={...(PHONE?Net.actions:{}),
+tab(b){tab=b.dataset.v;render();scrollTo(0,0)},more(){feedN+=24;render()},
+mon(b){const d=toD(month+'-01');d.setMonth(d.getMonth()+ +b.dataset.v);month=key(d).slice(0,7);render()},
+dayview(b){open('day',{day:b.dataset.v})},post(b){open('post',{id:b.dataset.id})},close,
+log(){open('log',{day:today(),kind:'Weights'})},join(){open('join',{goal:3,color:[0,1,2,3,4,5].find(i=>!crew().some(p=>p.color===i))??0,name:S.people[me]?.name||''})},
+profile(){const p=P(me);open('profile',{name:p.name,color:p.color})},terms(){const t=at(P(me).terms,nextWeek());open('terms',{goal:t.goal,stake:t.stake})},
+rules(){const r=rule(nextWeek());open('rules',{type:r.type,fee:r.fee||5})},treat(){open('treat',{target:4})},rename(){open('rename',{crew:S.crew.main?.name||''})},nudge(b){open('nudge',{to:b.dataset.id,msg:NUDGES[0]})},
+chip(b){keep();const k=b.dataset.k;draft[k]=['goal','color','target'].includes(k)?+b.dataset.v:b.dataset.v;const y=dlg.scrollTop;open(sheet);dlg.scrollTop=y;[...dlg.querySelectorAll('[data-a=chip]')].find(x=>x.dataset.k===k&&x.dataset.v===b.dataset.v)?.focus()},
+stake(b){$('#f_stake').value=b.dataset.v},stakeN(b){$('#f_msg').value=b.dataset.v},
+async savejoin(){keep();const n=draft.name.trim();if(!n)return toast('Add a name first');if(crew().length>=6)return toast('This crew is full');if(PHONE)Net.ensure();const T=today();
+  if(await put('people',me,{id:me,name:n,color:draft.color,joined:T,terms:[{from:weekOf(T),goal:draft.goal,stake:draft.stake.trim()}],at:Date.now()})){tab='week';close();toast('Deal made')}},
+async saveprofile(){keep();if(!draft.name.trim())return toast('Add a name first');if(await put('people',me,{...P(me),name:draft.name.trim(),color:draft.color}))close()},
+async saveterms(){keep();if(await put('people',me,{...P(me),terms:newTerms(P(me),{goal:draft.goal,stake:draft.stake.trim()})})){close();toast('Starts next Monday')}},
+async saverules(){keep();const c=S.crew.main||{},w=nextWeek(),old=c.rules||[{from:'2000-01-03',type:'each',fee:5}];if(draft.type==='fund'&&!(+draft.fee>0))return toast('Enter the dollars per miss');
+  if(await put('crew','main',{...c,rules:[...old.filter(x=>x.from<w),{from:w,type:draft.type,fee:Math.min(500,Math.round(+draft.fee)||5)}]})){close();toast('Starts next Monday')}},
+async savecrew(){keep();if(await put('crew','main',{...(S.crew.main||{}),name:draft.crew.trim()}))close()},
+async savetreat(){keep();if(!draft.title.trim())return toast('Say what the treat is');const id=uid();if(await put('treats',id,{id,title:draft.title.trim(),target:draft.target,from:weekOf(today()),by:me,at:Date.now()}))close()},
+async treatdone(b){await put('treats',b.dataset.id,{...S.treats[b.dataset.id],done:today()})},
+treatdel(b){const id=b.dataset.id;open('sure',{q:'Remove this treat?',why:S.treats[id].title,yes:'Remove it',go:()=>del('treats',id)})},
+async paid(b){if(await put('paid',b.dataset.id,{by:me,at:Date.now()}))toast('Settled')},
+spend(b){const v=+b.dataset.v;open('sure',{q:'Reset the fund?',why:`This marks $${v} as spent.`,yes:'Reset to $0',go:()=>put('crew','spent-'+uid(),{spent:v,at:Date.now()})})},
+async savenudge(){keep();if(!draft.msg.trim())return toast('Write a message first');if(await put('nudges',me+'~'+draft.to,{from:me,to:draft.to,msg:draft.msg.trim(),at:Date.now(),seen:false})){const n=P(draft.to).name;close();toast('Nudge left for '+n)}},
+async seen(b){await put('nudges',b.dataset.id,{...S.nudges[b.dataset.id],seen:true})},
+async vote(b){const p=S.posts[b.dataset.id];if(p&&await put('posts',p.id,{...p,status:b.dataset.v,judge:me}))toast(b.dataset.v==='yes'?'Counted':'Not counted')},
+async react(b){const id=b.dataset.id+'~'+me,r=S.reacts[id];r&&r.e===b.dataset.e?await del('reacts',id):await put('reacts',id,{post:b.dataset.id,by:me,e:b.dataset.e})},
+async savecomment(){keep();const t=draft.c.trim();if(!t)return;const id=uid();if(await put('comments',id,{id,post:draft.id,by:me,text:t,at:Date.now()})){draft.c='';if($('#f_c'))$('#f_c').value=''}},
+async delc(b){await del('comments',b.dataset.id)},
+editpost(){const p=S.posts[draft.id];open('log',{edit:p.id,day:p.day,kind:p.kind,mins:p.mins||'',note:p.note})},
+delpost(){const p=S.posts[draft.id];open('sure',{q:'Delete this workout?',why:'Its comments go too. This cannot be undone.',yes:'Delete it',go:async()=>{
+  if(!await del('posts',p.id))return;for(const c of Object.values(S.comments))if(c.post===p.id)await del('comments',c.id);for(const [k,r] of Object.entries(S.reacts))if(r.post===p.id)await del('reacts',k)}})},
+leave(){open('sure',{q:'Leave this crew?',why:'Your past workouts stay until you delete them. You can join again later.',yes:'Leave',go:()=>put('people',me,{...P(me),left:today()})})},
+async yes(){const g=draft.go;close();if(g)await g()},
+async savelog(){keep();const mins=Math.min(999,Math.max(0,Math.round(+draft.mins)||0)),note=draft.note.trim();
+  if(draft.edit){if(await put('posts',draft.edit,{...S.posts[draft.edit],kind:draft.kind,mins,note}))close();return}
+  const id=uid(),late=draft.day!==today(),p={id,by:me,day:draft.day,kind:draft.kind,mins,note,at:Date.now(),type:late?'promise':'log'};if(late)p.status=others().length?'wait':'yes';
+  if(await put('posts',id,p)){close();toast(late&&p.status==='wait'?'Waiting for the crew to say yes':week(P(me),weekOf(today())).hit?'Posted. You hit your goal':'Posted')}},
+demo(){live={S,me};demo=true;sample();tab='week';render()},undemo(){demo=false;S=live.S;me=live.me;live=null;tab='week';month=today().slice(0,7);render()}};
+let busy=false;
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(!f)return;
+  if(!/^(save(?!file)|yes|vote|paid|react|seen|treatdone|delc)/.test(b.dataset.a))return f(b);
+  if(busy)return;busy=true;b.disabled=true;try{await f(b)}finally{busy=false;b.disabled=false}});
+document.addEventListener('change',async e=>{const t=e.target;if(t.id==='theme'){theme=t.value;applyTheme();try{localStorage.setItem('ml-theme',theme)}catch(x){}}});
+
+/* ---------- themes ---------- */
+const THEMES=['auto','white','light','dark','red','orange','yellow','green','blue','purple','pink'];let theme='auto';try{theme=localStorage.getItem('ml-theme')||'auto'}catch(e){}if(!THEMES.includes(theme))theme='auto';
+function applyTheme(){const c=document.documentElement.classList;for(const x of [...c])if(x.startsWith('th-'))c.remove(x);if(theme!=='auto')c.add('th-'+theme)}applyTheme();
+
+/* ---------- made-up example ---------- */
+function sample(){S=blank();me='a';const T=today(),W=weekOf(T),J=add(W,-42),n=(toD(T).getDay()+6)%7;
+  S.people={a:{id:'a',name:'Sam',color:0,joined:J,terms:[{from:J,goal:3,stake:'Cooks dinner'}]},b:{id:'b',name:'Alex',color:1,joined:J,terms:[{from:J,goal:4,stake:'Washes the car'}]}};
+  const ad=(by,day,kind,mins,note,x)=>{if(day>T)return;const id='x'+Object.keys(S.posts).length;S.posts[id]={id,by,day,kind,mins,note:note||'',at:toD(day).getTime(),type:'log',...x};return id};
+  for(let w=-6;w<0;w++){const m=add(W,w*7);[0,2,5].forEach((d,i)=>ad('a',add(m,d),['Run','Weights','Yoga'][i],[32,45,30][i]));[0,1,3,6].slice(0,w===-5?2:4).forEach((d,i)=>ad('b',add(m,d),['Bike','Weights','Swim','Walk'][i],[50,40,35,60][i]))}
+  const a=ad('a',W,'Run',34,'Legs were heavy but I got out the door'),b=ad('b',W,'Bike',52,'New loop by the river');if(n>1)ad('a',add(W,1),'Weights',45);if(n>0)ad('b',add(T,-1),'Swim',30,'Forgot my phone at home',{type:'promise',status:'wait'});
+  S.comments={c1:{id:'c1',post:b,by:'a',text:'Take me next time',at:1}};S.reacts={r1:{post:a,by:'b',e:'🔥'}};S.nudges={'b~a':{from:'b',to:'a',msg:'I went. Your turn.',at:1}};
+  S.treats={t:{id:'t',title:'Weekend cabin trip',target:6,from:add(W,-28),at:1}};S.crew={main:{name:'Sam and Alex'}}}
+
+/* ---------- start: listen to the crew's shared data ---------- */
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>{if(sheet)keep();const {go,...d}=draft;return{tab,month,demo,sheet:go?null:sheet,draft:d}});
+let back=null;hot?.ready?.(d=>{if(d?.tab){back=d;resume()}});
+function resume(){if(!back||!(mode==='on'||mode==='off'))return;const d=back;back=null;if(d.demo)A.demo();tab=TABS.some(t=>t[0]===d.tab)?d.tab:'week';month=d.month||month;render();if(d.sheet&&SHEETS[d.sheet]&&(demo||mode==='on'))try{open(d.sheet,d.draft)}catch(e){close()}}
+if(PHONE)Net.start();else render();
+if(!PHONE)(async()=>{const off=()=>{if(mode==='load'){mode='off';render();resume()}};try{
+  if(!window.claude?.use)return off();
+  const user=await claude.use('user');db=await claude.use('db');me=db&&user?await user.id():null;if(!me)return off();
+  const got={},timer=setTimeout(()=>{stale=true;if(!sheet)render()},10000);
+  for(const c of COLS)db.collection(c).onSnapshot(s=>{const tgt=demo?live.S:S,m={};for(const d of s.docs){const v=clean(c,d.id,d.data());if(v)m[d.id]=v}tgt[c]=m;
+    if(!s.metadata?.fromCache)got[c]=1;const all=COLS.every(k=>got[k]);if(all){clearTimeout(timer);stale=false}
+    if(all&&mode!=='on'){mode='on';render();resume()}else if(mode==='on'&&!demo){sheet?sheet==='post'&&pinfo():render()}},
+    ()=>{clearTimeout(timer);stale=true;if(mode==='load')off();else if(!sheet)render()})}catch(e){off()}})();
+/* A page left open overnight moves on to the new day. */
+let shown=today();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==shown){shown=today();if(!sheet)render()}});
+}
+</script></body></html>
