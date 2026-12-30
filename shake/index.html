@@ -70,23 +70,38 @@ button.day{cursor:pointer}
 dialog{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);padding:0;width:min(560px,calc(100vw - 20px));max-height:calc(100dvh - 24px);overflow:auto}dialog::backdrop{background:rgb(0 0 0/.5)}
 .sh{padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}.top{display:flex;gap:12px;align-items:center;justify-content:space-between}
 label.f,.f{display:grid;gap:6px;font-weight:600;font-size:15px;border:0;padding:0;margin:0}legend{padding:0;margin-bottom:6px}
-input[type=text],input[type=number],select,textarea{width:100%;min-height:44px;font:16px var(--f-ui);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+input[type=date],input[type=text],input[type=number],select,textarea{width:100%;min-height:44px;font:16px var(--f-ui);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:44px;padding:6px 14px;border-radius:22px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 15px var(--f-ui);cursor:pointer}.chip[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .sw{width:44px;height:44px;border-radius:50%;border:4px solid var(--surface);background:var(--c);cursor:pointer}.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
-#toast{position:fixed;inset:auto 16px calc(16px + env(safe-area-inset-bottom,0px));margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:8px;border:0}
+#toast{margin:8px 0 10px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px}
+.stat .mini{display:block;font-size:13px;margin-top:2px}
+.plot{position:relative;height:150px;margin-top:22px;border-block:1px solid var(--line)}.ax{position:absolute;left:0;font-size:13px;color:var(--ink-2);line-height:20px;margin-bottom:2px}
+.cols,.xs{display:flex;gap:2px;height:100%}.cb{flex:1 1 0;position:relative;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:flex-end;justify-content:center}.cb:hover,.cb.on{background:var(--surface-2)}
+.cb i{display:block;width:100%;max-width:24px;background:var(--accent);border-radius:4px 4px 0 0}.cb u{position:absolute;inset-inline:0;height:2px;margin-bottom:-1px;background:var(--ink)}
+.xs{height:20px}.xs span{flex:1 1 0;position:relative}.xs b{position:absolute;left:0;font-size:13px;font-weight:400;color:var(--ink-2);white-space:nowrap}
+.xs .r{left:auto;right:0}.say{min-height:21px}.gk{display:inline-block;width:18px;height:2px;background:var(--ink);vertical-align:4px;margin-right:8px}
+.hb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 12px;align-items:center;font-size:15px}.hb b{font-variant-numeric:tabular-nums;text-align:right}.ht{height:14px}.ht i{display:block;height:100%;background:var(--accent);border-radius:0 4px 4px 0}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);grid-template-columns:repeat(26,minmax(0,1fr));gap:2px;max-width:560px}.heat i{aspect-ratio:1;border-radius:2px;background:var(--surface-2)}.heat .no{visibility:hidden}
+.h1{background:color-mix(in srgb,var(--accent) 40%,var(--surface))!important}.h2{background:color-mix(in srgb,var(--accent) 70%,var(--surface))!important}.h3{background:var(--accent)!important}
+.hk{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}.hk i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.tb{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}th:first-child{text-align:left;padding-left:0;font-weight:400}thead th{font-weight:600!important}summary{cursor:pointer;font-weight:600;min-height:28px}
+@media(max-width:360px){nav{gap:8px}nav button{font-size:14px}}
+#flist{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.fl{display:grid;gap:16px}.fl h2{font-size:16px;margin-bottom:6px}.fc{padding:0;gap:0}
+.fr{display:flex;gap:12px;align-items:center;width:100%;padding:10px 14px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:16px/1.35 var(--f-ui);text-align:left;cursor:pointer}.fr:first-child{border-top:0}.fr:hover{background:var(--surface-2)}.fr:focus-visible{outline-offset:-3px}.fr .g{flex:1}.fr .g>span{display:block}.fr .pic{width:40px;height:40px;border-radius:8px}.fr .pill{flex:none;font-size:13px}.fn{color:var(--ink-2);overflow-wrap:anywhere}
+.dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:420px}input[type=date]{appearance:none;-webkit-appearance:none;padding-inline:10px}
 </style></head><body>
-<header><div class="wrap"><div class="bar"><div class="brand">Shake On It<small id="who">Workout deals with your people</small></div><button class="btn p" id="logbtn" data-a="log" hidden>Log a workout</button></div>
-<nav aria-label="Sections" id="nav" hidden></nav></div></header>
+<header><div class="wrap"><div class="bar"><div class="brand">Shake On It<small id="who">Workout deals with your people</small></div><button class="btn" id="swap" data-a="crews" hidden></button><button class="btn p" id="logbtn" data-a="log" hidden>Log a workout</button></div>
+<nav aria-label="Sections" id="nav" hidden></nav><p id="toast" role="status" hidden></p></div></header>
 <main class="wrap" id="main"><p class="sub">Opening your crew…</p></main>
-<dialog id="dlg" aria-labelledby="dt"></dialog><div id="toast" popover="manual" role="status"></div>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
 <script>
 {
 const PHONE=true;
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-/* ---------- dates: a "day" is YYYY-MM-DD local time, a "week" is the day key of its Monday ---------- */
+/* ---------- dates: a "day" is YYYY-MM-DD local time, a "week" is the day key of its Sunday ---------- */
 const pad=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const toD=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)},add=(k,n)=>{const d=toD(k);d.setDate(d.getDate()+n);return key(d)};
-const today=()=>key(new Date()),weekOf=k=>add(k,-((toD(k).getDay()+6)%7));
+const today=()=>key(new Date()),weekOf=k=>add(k,-toD(k).getDay());
 const fmt=(k,o)=>toD(k).toLocaleDateString('en-US',o||{month:'short',day:'numeric'}),nice=k=>k===today()?'Today':k===add(today(),-1)?'Yesterday':fmt(k,{weekday:'short',month:'short',day:'numeric'});
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8),pl=(n,w)=>n+' '+w+(n===1?'':'s');
 
@@ -95,11 +110,11 @@ const COLS=['people','posts','reacts','comments','nudges','treats','paid','crew'
 const isDay=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&!isNaN(toD(x)),isId=x=>typeof x==='string'&&/^[\w.~:@+-]{1,120}$/.test(x),num=(x,a,b,d)=>Math.min(b,Math.max(a,Math.round(+x)||d)),str=(x,n)=>String(x??'').slice(0,n);
 /* Data from other people is checked before it is used. A bad item is ignored. */
 function clean(c,id,d){if(!d||typeof d!=='object'||!isId(id))return null;const o={...d};
-  if(c==='people'){if(!isDay(o.joined)||!Array.isArray(o.terms)||(o.left&&!isDay(o.left)))return null;o.id=id;o.name=str(o.name,24)||'Someone';o.color=num(o.color,0,5,0);o.terms=o.terms.filter(t=>t&&isDay(t.from)).slice(-200).map(t=>({from:t.from,goal:num(t.goal,1,7,3),stake:str(t.stake,80)}));if(!o.terms.length)return null}
+  if(c==='people'){if(!isDay(o.joined)||!Array.isArray(o.terms)||(o.left&&!isDay(o.left)))return null;o.id=id;o.name=str(o.name,24)||'Someone';o.color=num(o.color,0,5,0);o.terms=o.terms.filter(t=>t&&isDay(t.from)).slice(-200).map(t=>({from:weekOf(t.from),goal:num(t.goal,1,7,3),stake:str(t.stake,80)}));if(!o.terms.length)return null}
   else if(c==='posts'){if(!isDay(o.day)||!isId(o.by))return null;o.id=id;o.kind=str(o.kind,20);o.mins=num(o.mins,0,999,0);o.note=str(o.note,200);o.at=+o.at||0}
-  else if(c==='treats'){if(!isDay(o.from)||(o.done&&!isDay(o.done)))return null;o.id=id;o.title=str(o.title,60);o.target=num(o.target,1,52,4)}
+  else if(c==='treats'){if(!isDay(o.from)||(o.done&&!isDay(o.done)))return null;o.id=id;o.title=str(o.title,60);o.from=weekOf(o.from);o.target=num(o.target,1,52,4)}
   else if(c==='comments'){o.id=id;o.text=str(o.text,300)}else if(c==='nudges')o.msg=str(o.msg,120);
-  else if(c==='crew'){if(o.name)o.name=str(o.name,30);if(o.spent)o.spent=num(o.spent,0,1e6,0);if(o.rules)o.rules=(Array.isArray(o.rules)?o.rules:[]).filter(x=>x&&isDay(x.from)).map(x=>({from:x.from,type:['each','last','fund'].includes(x.type)?x.type:'each',fee:num(x.fee,1,500,5)}))}
+  else if(c==='crew'){if(o.name)o.name=str(o.name,30);if(o.spent)o.spent=num(o.spent,0,1e6,0);if(o.rules)o.rules=(Array.isArray(o.rules)?o.rules:[]).filter(x=>x&&isDay(x.from)).map(x=>({from:weekOf(x.from),type:['each','last','fund'].includes(x.type)?x.type:'each',fee:num(x.fee,1,500,5)}))}
   return o}
 const blank=()=>Object.fromEntries(COLS.map(c=>[c,{}]));
 let S=blank(),me=null,db=null,demo=false,live=null,mode='load',tab='week',month=today().slice(0,7),sheet=null,draft={},stale=false;
@@ -107,7 +122,7 @@ const COLORS=['#2a78d6','#c2501c','#12805a','#a83a72','#6250d6','#9a6700'];
 const KINDS=['Weights','Run','Walk','Bike','Swim','Yoga','Sport','Class','Other'],EMO=['💪','🔥','👏','😂','❤️'];
 const STAKES=['Buys coffee','Cooks dinner','Does the dishes','Picks up lunch','Gives a massage','Washes the car'];
 const NUDGES=['Shoes on. I believe in you.','Your day is still empty.','I went. Your turn.','I can already taste my winnings.'];
-const TABS=[['week','Week'],['workouts','Workouts'],['calendar','Calendar'],['deals','Deals'],['crew','Crew']];
+const TABS=[['week','Week'],['workouts','Feed'],['calendar','Calendar'],['stats','Stats'],['deals','Deals'],['crew','Crew']];
 
 /* ---------- saving ---------- */
 async function put(c,id,data){if(demo){S[c][id]=data;render();return true}if(PHONE)return Net.write(c,id,data);
@@ -120,7 +135,7 @@ const everyone=()=>Object.values(S.people).filter(p=>p&&p.id&&p.joined&&Array.is
 const crew=()=>everyone().filter(p=>!p.left),others=()=>crew().filter(p=>p.id!==me),P=id=>S.people[id]||{name:'Someone',color:0},col=p=>COLORS[(p.color|0)%6];
 const counts=p=>p.type!=='promise'||p.status==='yes';
 const postsOf=(id,a,b)=>Object.values(S.posts).filter(p=>p.by===id&&p.day>=a&&p.day<=b);
-/* One workout counts per day. A first week that started after Monday can be won but not lost. */
+/* One workout counts per day. A first week that started after Sunday can be won but not lost. */
 function week(p,w){const end=add(w,6),inn=weekOf(p.joined)<=w&&!(p.left&&weekOf(p.left)<=w),ps=postsOf(p.id,w,end),n=new Set(ps.filter(counts).map(x=>x.day)).size,t=at(p.terms,w),goal=t.goal||3;
   const pend=ps.some(x=>x.type==='promise'&&x.status==='wait'),hit=n>=goal,over=today()>end,free=p.joined>w&&weekOf(p.joined)===w;
   return{inn,n,goal,stake:t.stake||'',hit,pend,over,state:!inn?'out':hit?'hit':!over?'open':pend?'wait':free?'free':'miss'}}
@@ -140,20 +155,25 @@ const allOwed=()=>weeksSince(firstWeek()).filter(w=>w<weekOf(today())).reverse()
 /* ---------- phone version: everything is kept on this phone, and phones in the crew swap scrambled copies ---------- */
 const Net=(()=>{
 const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
-const KEY='soi.v1',AB='ABCDEFGHJKMNPQRSTUVWXYZ23456789',enc=new TextEncoder(),dec=new TextDecoder(),sid=uid();
+const KEY='soi.v1',LIST='soi.list',MAX=6,AB='ABCDEFGHJKMNPQRSTUVWXYZ23456789',enc=new TextEncoder(),dec=new TextDecoder(),sid=uid();
 const rnd=n=>{let o='';while(o.length<n)for(const b of crypto.getRandomValues(new Uint8Array(n)))if(b<248&&o.length<n)o+=AB[b%31];return o};
 const tidy=s=>String(s||'').toUpperCase().replace(/^.*JOIN=/,'').replace(/[^A-Z0-9]/g,''),pretty=c=>c.match(/.{1,4}/g).join('-'),okCode=c=>c.length===20&&[...c].every(x=>AB.includes(x));
-let L={me:'p'+rnd(15),code:'',docs:{},keep:false,seen:{}},room=null,lines=[],online={},saveErr=false,retT=0,sent={};
+/* Each crew is saved under its own key, so changing or erasing one never touches another. The first crew keeps the original key. */
+const fresh=()=>({me:'p'+rnd(15),code:'',docs:{},keep:false,seen:{}}),mk=(key,L)=>({key,L:L||fresh(),room:null,lines:[],online:{},sent:{},retT:0});
+let CS=[],A=null,also=[],saveErr=false;
+const newKey=()=>CS.some(c=>c.key===KEY)?'soi.c.'+rnd(8):KEY,saveList=()=>{try{localStorage.setItem(LIST,JSON.stringify({cur:A.key,keys:CS.map(c=>c.key),also}));return true}catch(e){saveErr=true;return false}};
+const mine=C=>{const p=C.L.docs['people/'+C.L.me]?.v;return p&&!p.left?p:null},folk=C=>Object.entries(C.L.docs).filter(([k,x])=>k.startsWith('people/')&&x.v&&!x.v.left).map(([k,x])=>x.v),title=C=>C.L.docs['crew/main']?.v?.name||folk(C).sort((a,b)=>a.id===C.L.me?-1:b.id===C.L.me?1:0).map(p=>p.name).join(' and ')||'New crew';
+const waiting=C=>Object.entries(C.L.docs).filter(([k,x])=>x.v&&(k.startsWith('nudges/')&&x.v.to===C.L.me&&!x.v.seen||k.startsWith('posts/')&&x.v.type==='promise'&&x.v.status==='wait'&&x.v.by!==C.L.me&&mine(C))).length;
 /* docs: "collection/id" -> {v: the item, or null once deleted, t: time of the change, d: who changed it}. Newest change wins. */
-function merge(o){let n=0;for(const [k,x] of Object.entries(o||{})){const i=k.indexOf('/'),c=k.slice(0,i),id=k.slice(i+1);if(!COLS.includes(c)||!isId(id)||!x||!Number.isFinite(x.t)||x.t>Date.now()+864e5)continue;
+function merge(C,o){const L=C.L;let n=0;for(const [k,x] of Object.entries(o||{})){const i=k.indexOf('/'),c=k.slice(0,i),id=k.slice(i+1);if(!COLS.includes(c)||!isId(id)||!x||!Number.isFinite(x.t)||x.t>Date.now()+864e5)continue;
     const cur=L.docs[k],d=str(x.d,40);if(cur&&(cur.t>x.t||cur.t===x.t&&cur.d>=d))continue;const v=x.v===null?null:clean(c,id,x.v);if(x.v!==null&&!v)continue;L.docs[k]={v,t:x.t,d};n++}return n}
-function rebuild(){const N=blank();for(const [k,x] of Object.entries(L.docs))if(x.v){const i=k.indexOf('/');N[k.slice(0,i)][k.slice(i+1)]=x.v}if(demo){live.S=N}else{S=N;me=L.me}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(L));saveErr=false}catch(e){saveErr=true}return !saveErr}
+function rebuild(){const L=A.L;const N=blank();for(const [k,x] of Object.entries(L.docs))if(x.v){const i=k.indexOf('/');N[k.slice(0,i)][k.slice(i+1)]=x.v}if(demo){live.S=N}else{S=N;me=L.me}}
+function save(C=A){try{localStorage.setItem(C.key,JSON.stringify(C.L));saveErr=false}catch(e){saveErr=true}return !saveErr}
 function show(){rebuild();if(demo)return;if(sheet){if(sheet==='post')pinfo()}else render()}
-function write(c,id,v){const k=c+'/'+id,cur=L.docs[k],old=cur;L.docs[k]={v:v===null?null:clean(c,id,v),t:Math.max(Date.now(),(cur?.t||0)+1),d:L.me};
-  if(!save()){if(old)L.docs[k]=old;else delete L.docs[k];toast('This phone could not save that. Its storage may be full or turned off.');return false}
-  rebuild();if(!sheet||sheet==='post')render();send('docs',{docs:{[k]:L.docs[k]}});retain();return true}
-const digest=()=>{let n=0,h=0;for(const [k,x] of Object.entries(L.docs)){n++;let a=x.t%1e9;for(let i=0;i<k.length;i++)a=(a*31+k.charCodeAt(i))%2147483647;h=(h+a)%2147483647}return n+':'+h};
+function write(c,id,v,C=A){const L=C.L,k=c+'/'+id,cur=L.docs[k],old=cur;L.docs[k]={v:v===null?null:clean(c,id,v),t:Math.max(Date.now(),(cur?.t||0)+1),d:L.me};
+  if(!save(C)){if(old)L.docs[k]=old;else delete L.docs[k];toast('This phone could not save that. Its storage may be full or turned off.');return false}
+  if(C===A){rebuild();if(!sheet||sheet==='post')render()}send(C,'docs',{docs:{[k]:L.docs[k]}});retain(C);return true}
+const digest=C=>{let n=0,h=0;for(const [k,x] of Object.entries(C.L.docs)){n++;let a=x.t%1e9;for(let i=0;i<k.length;i++)a=(a*31+k.charCodeAt(i))%2147483647;h=(h+a)%2147483647}return n+':'+h};
 
 /* scrambling: the key is made from the crew code, which only travels in the invite */
 async function mkRoom(code){const raw=await crypto.subtle.importKey('raw',enc.encode(code),'PBKDF2',false,['deriveKey']),key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:enc.encode('shake-on-it-v1'),iterations:100000,hash:'SHA-256'},raw,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
@@ -172,45 +192,67 @@ function dial(url,topics,onMsg,onUp){let ws,buf=new Uint8Array(0),ping,dead=fals
     w.onclose=()=>{if(w!==ws)return;up=false;clearInterval(ping);if(!dead)again=setTimeout(open,wait=Math.min(60000,wait*1.6));if(!demo&&!sheet&&tab==='crew')render()}};
   open();
   return{get up(){return up},pub(t,p,keep){const h=s2(t),b=new Uint8Array(h.length+p.length);b.set(h);b.set(p,h.length);tx(pkt(keep?0x31:0x30,b))},redial(){clearTimeout(again);wait=2000;const o=ws;ws=null;up=false;try{o?.close()}catch(e){}open()},end(){dead=true;clearTimeout(again);clearInterval(ping);try{ws.close()}catch(e){}}}}
-async function send(k,o){const R=room;if(!R||!lines.some(l=>l.up))return;const p=await R.seal({f:sid,u:L.me,k,...o});if(R===room)for(const l of lines)l.pub(R.base+'/m',p)}
-function sendAll(){const e=Object.entries(L.docs);for(let i=0;i<e.length;i+=150)send('docs',{docs:Object.fromEntries(e.slice(i,i+150))})}
+async function send(C,k,o){const R=C.room;if(!R||!C.lines.some(l=>l.up))return;const p=await R.seal({f:sid,u:C.L.me,k,...o});if(R===C.room)for(const l of C.lines)l.pub(R.base+'/m',p)}
+function sendAll(C){const e=Object.entries(C.L.docs);for(let i=0;i<e.length;i+=150)send(C,'docs',{docs:Object.fromEntries(e.slice(i,i+150))})}
 /* only when this phone has the catch-up switch on: leave one scrambled copy at the relay. Switched off, it is replaced with nothing. */
-function retain(now){clearTimeout(retT);retT=setTimeout(async()=>{const R=room;if(!R)return;let p=new Uint8Array(0);if(L.keep){const cut=add(today(),-100);p=await R.seal({f:sid,u:L.me,k:'docs',kept:1,docs:Object.fromEntries(Object.entries(L.docs).filter(([k,x])=>!k.startsWith('posts/')||!x.v||x.v.day>=cut))})}if(R===room)for(const l of lines)l.pub(R.base+'/r/'+L.me,p,true)},now?0:1200)}
-async function got(R,buf){if(!buf.length||R!==room)return;let m;try{m=await R.open(buf)}catch(e){return}if(R!==room||m.f===sid)return;const u=str(m.u,40);
-  if(!m.kept&&u!==L.me){online[u]=Date.now();L.seen[u]=Date.now()}
-  if(m.k==='docs'){if(merge(m.docs)){save();show();retain()}else if(!sheet&&!demo&&tab==='crew')render()}
-  else if(m.k==='here'&&m.g!==digest()){const k=m.f+m.g+digest();if((sent[k]=(sent[k]||0)+1)<=3){sendAll();if(!m.r)send('here',{g:digest(),r:1})}}}
-async function connect(){lines.forEach(l=>l.end());lines=[];room=null;if(!L.code)return;const code=L.code,R=await mkRoom(code);if(L.code!==code)return;room=R;
-  lines=BROKERS.map(b=>dial(b,[R.base+'/m',R.base+'/r/+'],(t,p)=>got(R,p),()=>{send('here',{g:digest()});retain(1);if(!demo&&!sheet&&tab==='crew')render()}))}
-setInterval(()=>{if(!document.hidden)send('here',{g:digest()})},15000);
-let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>4000)lines.forEach(l=>l.redial())});
+function retain(C,now){const L=C.L;clearTimeout(C.retT);C.retT=setTimeout(async()=>{const R=C.room;if(!R)return;let p=new Uint8Array(0);if(L.keep){const cut=add(today(),-100);p=await R.seal({f:sid,u:L.me,k:'docs',kept:1,docs:Object.fromEntries(Object.entries(L.docs).filter(([k,x])=>!k.startsWith('posts/')||!x.v||x.v.day>=cut))})}if(R===C.room)for(const l of C.lines)l.pub(R.base+'/r/'+L.me,p,true)},now?0:1200)}
+async function got(C,R,buf){if(!buf.length||R!==C.room)return;let m;try{m=await R.open(buf)}catch(e){return}if(R!==C.room||m.f===sid)return;const u=str(m.u,40);
+  if(!m.kept&&u!==C.L.me){C.online[u]=Date.now();C.L.seen[u]=Date.now()}
+  if(m.k==='docs'){if(merge(C,m.docs)){save(C);if(C===A)show();retain(C)}else if(C===A&&!sheet&&!demo&&tab==='crew')render()}
+  else if(m.k==='here'&&m.g!==digest(C)){const k=m.f+m.g+digest(C);if((C.sent[k]=(C.sent[k]||0)+1)<=3){sendAll(C);if(!m.r)send(C,'here',{g:digest(C),r:1})}}}
+function cut(C){C.lines.forEach(l=>l.end());C.lines=[];C.room=null}
+/* Every crew stays connected while the app is open, so the ones not on screen keep up too. */
+async function connect(C){cut(C);const code=C.L.code;if(!code)return;const R=await mkRoom(code);if(C.L.code!==code||C.room||!CS.includes(C))return;C.room=R;
+  C.lines=BROKERS.map(b=>dial(b,[R.base+'/m',R.base+'/r/+'],(t,p)=>got(C,R,p),()=>{send(C,'here',{g:digest(C)});retain(C,1);if(C===A&&!demo&&!sheet&&tab==='crew')render()}))}
+function drop(C){cut(C);clearTimeout(C.retT);CS=CS.filter(x=>x!==C);try{localStorage.removeItem(C.key)}catch(e){}}
+/* Go to a crew. A blank one that was never set up is tidied away on leaving it. */
+function goTo(C){const old=A;A=C;if(old&&old!==C&&!old.L.code&&!Object.keys(old.L.docs).length)drop(old);also=also.filter(k=>CS.some(c=>c.key===k));saveList();statP=null;tab='week';rebuild();render()}
+function addCrew(code){if(!A.L.code&&!Object.keys(A.L.docs).length){A.L.code=code||'';save();connect(A);rebuild();render();return true}if(CS.length>=MAX){toast('You can be in up to '+MAX+' crews on one phone');return false}const C=mk(newKey());C.L.code=code||'';CS.push(C);if(code)save(C);goTo(C);connect(C);return true}
+function useCode(c){const have=CS.find(x=>x.L.code===c);if(have){goTo(have);toast('You already have this crew');return true}return addCrew(c)}
+setInterval(()=>{if(!document.hidden)for(const C of CS)send(C,'here',{g:digest(C)})},15000);
+let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>4000)CS.forEach(C=>C.lines.forEach(l=>l.redial()))});
 /* the app open twice on one phone */
-addEventListener('storage',e=>{if(e.key!==KEY)return;if(!e.newValue){location.reload();return}try{const n=JSON.parse(e.newValue);if(n.me!==L.me||n.code!==L.code){location.reload();return}L.keep=n.keep;if(merge(n.docs))show()}catch(x){}});
+addEventListener('storage',e=>{try{if(e.key===LIST&&e.newValue){const k=JSON.parse(e.newValue).keys;if(k.length!==CS.length||k.some(x=>!CS.some(c=>c.key===x)))location.reload();return}
+  const C=CS.find(c=>c.key===e.key);if(!C)return;if(!e.newValue){location.reload();return}const n=JSON.parse(e.newValue);if(n.me!==C.L.me||n.code!==C.L.code){location.reload();return}C.L.keep=n.keep;if(merge(C,n.docs)&&C===A)show()}catch(x){}});
 
-const link=()=>location.origin+location.pathname+'#join='+L.code,ios=/iPhone|iPad|iPod/.test(navigator.userAgent),app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-const status=()=>{const o=others();if(!lines.some(l=>l.up))return'Not connected right now. Everything is still saved on this phone.';if(!o.length)return'Connected. Waiting for someone to join.';return o.map(p=>esc(p.name)+(Date.now()-(online[p.id]||0)<40000?': connected now':L.seen[p.id]?': last connected '+new Date(L.seen[p.id]).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):': not connected yet')).join('<br>')};
+const link=()=>location.origin+location.pathname+'#join='+A.L.code,ios=/iPhone|iPad|iPod/.test(navigator.userAgent),app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const status=()=>{const o=others(),{lines,online,L}=A;if(!lines.some(l=>l.up))return'Not connected right now. Everything is still saved on this phone.';if(!o.length)return'Connected. Waiting for someone to join.';return o.map(p=>esc(p.name)+(Date.now()-(online[p.id]||0)<40000?': connected now':L.seen[p.id]?': last connected '+new Date(L.seen[p.id]).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):': not connected yet')).join('<br>')};
+const crewList=()=>`<div>${CS.map(C=>`<div class="li"><div class="g"><b>${esc(title(C))}</b><br><span class="sm">${mine(C)?pl(folk(C).length,'person').replace('persons','people'):'Not set up yet'}${waiting(C)?'. '+pl(waiting(C),'thing')+' waiting for you':''}</span></div>${C===A?'<span class="pill y">Open now</span>':`<button type="button" class="btn" data-a="switchto" data-id="${esc(C.key)}">Switch</button>`}</div>`).join('')}</div><div class="row"><button type="button" class="btn" data-a="newcrew">Start another crew</button><button type="button" class="btn" data-a="code">Join with a code</button></div>`;
+const rest=()=>CS.filter(c=>c!==A&&mine(c));
 return{write,
-ensure(){if(!L.code){L.code=rnd(20);save();connect()}},
+ensure(){if(!A.L.code){A.L.code=rnd(20);save();connect(A)}saveList()},
+hasMore:()=>CS.length>1,waitingElsewhere:()=>rest().some(waiting),
+alsoHtml(d){const r=rest().filter(C=>d>=weekOf(mine(C).joined));return r.length?`<div class="f">Also log it in<div class="chips">${r.map(C=>`<button type="button" class="chip" data-a="also" data-v="${esc(C.key)}" aria-pressed="${also.includes(C.key)}">${esc(title(C))}</button>`).join('')}</div><span class="sm" style="font-weight:400">They'll see your note too. Pick none to keep it in this crew.</span></div>`:''},
+/* A copy goes to each picked crew. For an earlier day, that crew decides for itself. */
+alsoSave(p){let n=0;for(const C of rest()){if(!also.includes(C.key)||p.day<weekOf(mine(C).joined))continue;const id=uid(),q={...p,id,by:C.L.me};delete q.status;if(q.type==='promise')q.status=folk(C).some(x=>x.id!==C.L.me)?'wait':'yes';if(write('posts',id,q,C))n++}return n},
 note:()=>saveErr?'<p class="note">This browser is not letting the app save. Turn off private browsing, or nothing will be kept.</p>':'',
-joinHtml:()=>L.code?'':'<button class="btn" data-a="code">I have an invite code</button>',
-startNote:()=>(L.code?`<p class="note">You're using an invite. Ask the person who sent it to open the app too, so your phones can connect. <button class="btn" data-a="dropcode">Use a different code</button></p>`:'')+(ios&&!app?`<section class="card"><h2>On iPhone, do this first</h2><ol style="margin:0;padding-left:20px"><li>Tap Share in Safari, then Add to Home Screen.</li><li>Open Shake On It from your Home Screen.</li><li>Set up your deal there.</li></ol><p class="sm">Safari can erase a website's saved info after a week without a visit. The Home Screen app keeps its own copy.</p>${L.code?'<div><button class="btn" data-a="copycode">Copy the invite code to paste there</button></div>':''}</section>`:''),
-crewHtml:()=>`<div class="two"><section class="card"><h2>Invite someone</h2><p class="sub">They don't need an account. Send them the link, or have them type this code.</p><p style="font-size:20px;font-weight:700">${L.code?pretty(L.code):'Made when you join'}</p><div class="row"><button class="btn p" data-a="sharelink">Send invite link</button><button class="btn" data-a="copycode">Copy code</button></div><p class="sm">Treat the code like a house key. Anyone who has it can see and change your crew's info, and it can't be cancelled. Room for ${Math.max(0,6-crew().length)} more.</p></section>
-  <section class="card"><h2>Syncing</h2><p class="sub">${status()}</p><p class="sm">Phones swap updates when they have the app open at the same time.</p><label class="row" style="cursor:pointer"><input type="checkbox" id="keep" ${L.keep?'checked':''} style="width:24px;height:24px;flex:none;accent-color:var(--accent)"><span class="g"><b>Let others catch up when my app is closed</b></span></label><p class="sm">This leaves a scrambled copy of your crew's info on a free public message relay. Only phones with your crew code can unscramble it. The relay can drop it at any time.</p></section>
-  <section class="card"><h2>Backup</h2><p class="sm">If you lose this phone or clear its browser, this copy is gone. A backup file brings it back. Keep the file private, because it holds your info and crew code.</p><div class="row"><button class="btn" data-a="savefile">Save a backup</button><button class="btn" data-a="restore">Restore a backup</button></div></section>
+joinHtml:()=>A.L.code?'':'<button class="btn" data-a="code">I have an invite code</button>',
+startNote:()=>(CS.length>1?`<section class="card"><h2>Your crews</h2>${crewList()}</section>`:'')+(A.L.code?`<p class="note">You're using an invite. Ask the person who sent it to open the app too, so your phones can connect. <button class="btn" data-a="dropcode">Use a different code</button></p>`:'')+(ios&&!app?`<section class="card"><h2>On iPhone, do this first</h2><ol style="margin:0;padding-left:20px"><li>Tap Share in Safari, then Add to Home Screen.</li><li>Open Shake On It from your Home Screen.</li><li>Set up your deal there.</li></ol><p class="sm">Safari can erase a website's saved info after a week without a visit. The Home Screen app keeps its own copy.</p>${A.L.code?'<div><button class="btn" data-a="copycode">Copy the invite code to paste there</button></div>':''}</section>`:''),
+crewHtml:()=>`<div class="two"><section class="card"><h2>Your crews</h2><p class="sm">Each crew has its own goal, stakes, code and history. One crew can't see another.</p>${crewList()}</section><section class="card"><h2>Invite someone</h2><p class="sub">They don't need an account. Send them the link, or have them type this code.</p><p style="font-size:20px;font-weight:700">${A.L.code?pretty(A.L.code):'Made when you join'}</p><div class="row"><button class="btn p" data-a="sharelink">Send invite link</button><button class="btn" data-a="copycode">Copy code</button></div><p class="sm">Treat the code like a house key. Anyone who has it can see and change your crew's info, and it can't be cancelled. Room for ${Math.max(0,6-crew().length)} more.</p></section>
+  <section class="card"><h2>Syncing</h2><p class="sub">${status()}</p><p class="sm">Phones swap updates when they have the app open at the same time.</p><label class="row" style="cursor:pointer"><input type="checkbox" id="keep" ${A.L.keep?'checked':''} style="width:24px;height:24px;flex:none;accent-color:var(--accent)"><span class="g"><b>Let others catch up when my app is closed</b></span></label><p class="sm">This leaves a scrambled copy of your crew's info on a free public message relay. Only phones with your crew code can unscramble it. The relay can drop it at any time.</p></section>
+  <section class="card"><h2>Backup</h2><p class="sm">If you lose this phone or clear its browser, this copy is gone. A backup file brings all your crews back. Keep the file private, because it holds your info and crew codes.</p><div class="row"><button class="btn" data-a="savefile">Save a backup</button><button class="btn" data-a="restore">Restore a backup</button></div></section>
   <section class="card"><h2>Your privacy</h2><p class="sm">Your names, goals, workouts, notes and comments are kept on your crew's phones. There are no accounts, photos, location or ads. Updates are scrambled before they leave your phone. The two public relays that pass them along (EMQX and HiveMQ) can see your internet address and when you connect, but not what you wrote.</p>`,
-sheets:{code(){return shell('Join with a code',`<label class="f">Invite code<input type="text" id="f_code" maxlength="200" autocapitalize="characters" autocomplete="off" value="${esc(draft.code)}" placeholder="ABCD-EFGH-JKMN-PQRS-TUVW"></label><button type="button" class="btn p" id="save" data-a="savecode">Join</button>`)}},
-actions:{code(){open('code',{})},
-savecode(){keep();const c=tidy(draft.code);if(!okCode(c))return toast('That code does not look right. It has 20 letters and numbers.');L.code=c;save();connect();close();toast('Code saved')},
-dropcode(){if(Object.keys(L.docs).length)return Net.actions.wipe();L.code='';L.docs={};save();connect();show()},
-async copycode(){try{await navigator.clipboard.writeText(pretty(L.code));toast('Code copied')}catch(e){toast('Copy did not work. Write the code down instead.')}},
+sheets:{crews(){return shell('Your crews',crewList())},code(){return shell('Join with a code',`<label class="f">Invite code<input type="text" id="f_code" maxlength="200" autocapitalize="characters" autocomplete="off" value="${esc(draft.code)}" placeholder="ABCD-EFGH-JKMN-PQRS-TUVW"></label><button type="button" class="btn p" id="save" data-a="savecode">Join</button>`)}},
+actions:{code(){open('code',{})},crews(){open('crews',{})},switchto(b){const C=CS.find(c=>c.key===b.dataset.id);if(!C)return;close();goTo(C);scrollTo(0,0)},newcrew(){close();if(addCrew(''))scrollTo(0,0)},
+also(b){const k=b.dataset.v;also=also.includes(k)?also.filter(x=>x!==k):[...also,k];b.setAttribute('aria-pressed',also.includes(k));saveList()},
+savecode(){keep();const c=tidy(draft.code);if(!okCode(c))return toast('That code does not look right. It has 20 letters and numbers.');close();useCode(c)},
+dropcode(){if(Object.keys(A.L.docs).length)return Net.actions.wipe();cut(A);A.L.code='';save();show()},
+async copycode(){try{await navigator.clipboard.writeText(pretty(A.L.code));toast('Code copied')}catch(e){toast('Copy did not work. Write the code down instead.')}},
 async sharelink(){if(navigator.share){try{await navigator.share({title:'Shake On It',text:'Join my workout deal',url:link()});return}catch(e){if(e.name==='AbortError')return}}try{await navigator.clipboard.writeText(link());toast('Link copied. Send it only to the person you trust.')}catch(e){toast('Use the code instead')}},
-async savefile(){const f=new File([JSON.stringify({app:'shake-on-it',v:1,me:L.me,code:L.code,docs:L.docs})],'shake-on-it-backup-'+today()+'.json',{type:'application/json'});if(ios&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Backup saved')},
-restore(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{try{const j=JSON.parse(await i.files[0].text());if(j.app!=='shake-on-it'||!okCode(j.code)||!isId(j.me))throw 0;if(L.code&&L.code!==j.code&&me&&S.people[me])return toast('That backup is from a different crew. Erase this copy first.');L.me=j.me;L.code=j.code;merge(j.docs);save();connect();show();toast('Backup restored')}catch(e){toast('That is not a Shake On It backup')}};i.click()},
-wipe(){open('sure',{q:"Erase this phone's copy?",why:"This removes the crew and all its workouts from this phone. Other phones keep theirs. Without a backup or the crew code you can't get it back.",yes:'Erase it',go(){L.keep=false;const R=room;if(R)for(const l of lines)l.pub(R.base+'/r/'+L.me,new Uint8Array(0),true);setTimeout(()=>{try{localStorage.removeItem(KEY)}catch(e){}location.replace(location.pathname)},300)}})}},
-start(){try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&isId(j.me)){const d=j.docs;L={me:j.me,code:okCode(j.code||'')?j.code:'',docs:{},keep:!!j.keep,seen:j.seen||{}};merge(d)}}catch(e){}
-  const h=location.hash.match(/^#join=([\w-]+)/i);if(h){const c=tidy(h[1]);history.replaceState(null,'',location.pathname+location.search);if(okCode(c)&&c!==L.code){if(L.docs['people/'+L.me]?.v&&!L.docs['people/'+L.me].v.left)setTimeout(()=>toast('You are already in a crew on this phone. Erase it first to join another.'),300);else{L.code=c;L.docs={}}}}
-  save();mode='on';rebuild();render();connect();try{navigator.storage?.persist?.()}catch(e){}
-  document.addEventListener('change',e=>{if(e.target.id==='keep'){L.keep=e.target.checked;save();retain(1);toast(L.keep?'Catch-up is on':'Catch-up is off. The copy is being removed.')}});
+async savefile(){const f=new File([JSON.stringify({app:'shake-on-it',v:2,crews:CS.filter(C=>C.L.code).map(({L})=>({me:L.me,code:L.code,docs:L.docs}))})],'shake-on-it-backup-'+today()+'.json',{type:'application/json'});if(ios&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Backup saved')},
+restore(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{try{const j=JSON.parse(await i.files[0].text());const list=j.crews||[j];if(j.app!=='shake-on-it'||!Array.isArray(list)||!list.length||!list.every(x=>okCode(x.code)&&isId(x.me)))throw 0;let n=0;
+  for(const x of list){let C=CS.find(c=>c.L.code===x.code);if(!C){if(!A.L.code&&!Object.keys(A.L.docs).length)C=A;else if(CS.length>=MAX)continue;else CS.push(C=mk(newKey()));C.L.code=x.code;C.L.me=x.me;connect(C)}else if(!C.L.docs['people/'+C.L.me]?.v){C.L.me=x.me}merge(C,x.docs);save(C);n++;if(!mine(A)&&mine(C))A=C}
+  saveList();show();toast(n<list.length?'Some crews did not fit':'Backup restored')}catch(e){toast('That is not a Shake On It backup')}};i.click()},
+wipe(){open('sure',{q:'Erase '+esc(title(A))+' from this phone?',why:"This removes this one crew and its workouts from this phone. Your other crews stay, and other people's phones keep theirs. Without a backup or the crew code you can't get it back.",yes:'Erase it',go(){const C=A,R=C.room;if(R)for(const l of C.lines)l.pub(R.base+'/r/'+C.L.me,new Uint8Array(0),true);clearTimeout(C.retT);C.L.keep=false;C.lines.forEach(l=>setTimeout(()=>l.end(),400));C.lines=[];C.room=null;drop(C);if(!CS.length)CS.push(mk(KEY));A=null;goTo(CS.find(mine)||CS[0]);toast('Erased from this phone')}})}},
+start(){const load=k=>{try{const j=JSON.parse(localStorage.getItem(k)||'null');if(!j||!isId(j.me))return null;const C=mk(k,{me:j.me,code:okCode(j.code||'')?j.code:'',docs:{},keep:!!j.keep,seen:j.seen||{}});merge(C,j.docs);return C}catch(e){return null}};
+  let ix={};try{ix=JSON.parse(localStorage.getItem(LIST)||'{}')||{}}catch(e){}const keys=(Array.isArray(ix.keys)?ix.keys:[]).filter(k=>k===KEY||/^soi\.c\.\w+$/.test(k));
+  /* find crews even if the list itself was lost */
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if((k===KEY||/^soi\.c\.\w+$/.test(k))&&!keys.includes(k))keys.push(k)}}catch(e){}
+  CS=[...new Set(keys)].map(load).filter(Boolean);if(!CS.length)CS=[mk(KEY)];A=CS.find(c=>c.key===ix.cur)||CS[0];also=Array.isArray(ix.also)?ix.also.filter(k=>CS.some(c=>c.key===k)):[];
+  mode='on';save();saveList();rebuild();render();CS.forEach(connect);
+  const h=location.hash.match(/^#join=([\w-]+)/i);if(h){const c=tidy(h[1]);history.replaceState(null,'',location.pathname+location.search);if(okCode(c))useCode(c)}
+  try{navigator.storage?.persist?.()}catch(e){}
+  document.addEventListener('change',e=>{if(e.target.id==='keep'){A.L.keep=e.target.checked;save();retain(A,1);toast(A.L.keep?'Catch-up is on':'Catch-up is off. The copy is being removed.')}});
   if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}}
 })();
 /* ---------- pictures ---------- */
@@ -227,12 +269,12 @@ const art=(k,c)=>`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice
 const pic=p=>art(p.kind,col(P(p.by)));
 const av=(p,s)=>`<span class="av ${s?'s':''}" style="--c:${col(p)}" aria-hidden="true">${esc([...(p.name||'?')][0].toUpperCase())}</span>`;
 /* ---------- screens ---------- */
-const dayName=i=>['M','T','W','T','F','S','S'][i];
+const dayName=i=>['S','M','T','W','T','F','S'][i];
 function strip(p,w){const T=today();return'<div class="days">'+[0,1,2,3,4,5,6].map(i=>{const d=add(w,i),ps=postsOf(p.id,d,d),x=ps.find(counts)||ps.find(q=>q.status==='wait');
   if(x)return`<button class="day" data-a="post" data-id="${esc(x.id)}" aria-label="${esc(p.name)}, ${fmt(d,{weekday:'long'})}: ${counts(x)?'worked out':'waiting for a yes'}"><span class="dot ${counts(x)?'on':'w'}" style="--c:${col(p)}">${counts(x)?pic(x):'?'}</span>${dayName(i)}</button>`;
   return`<span class="day"><span class="dot ${d===T?'t':''}"></span>${dayName(i)}</span>`}).join('')+'</div>'}
-function headline(){const w=weekOf(today()),mine=week(P(me),w),o=others(),left=Math.max(0,mine.goal-mine.n),days=7-((toD(today()).getDay()+6)%7),behind=o.filter(p=>!week(p,w).hit);
-  if(left)return left>days?`${pl(left,'workout')} to go and ${pl(days,'day')} left`:`${pl(left,'workout')} to go by Sunday`;
+function headline(){const w=weekOf(today()),mine=week(P(me),w),o=others(),left=Math.max(0,mine.goal-mine.n),days=7-toD(today()).getDay(),behind=o.filter(p=>!week(p,w).hit);
+  if(left)return left>days?`${pl(left,'workout')} to go and ${pl(days,'day')} left`:`${pl(left,'workout')} to go by Saturday`;
   return !o.length?'You hit your goal this week':behind.length?`You're done. ${behind.length===1?behind[0].name+' is not':'Some of the crew are not'}`:'Everyone hit their goal this week'}
 function vWeek(){const w=weekOf(today()),out=[];
   for(const n of Object.values(S.nudges))if(n.to===me&&!n.seen)out.push(`<div class="note"><span><b>${esc(P(n.from).name)} nudged you:</b> ${esc(n.msg)}</span><button class="btn" data-a="seen" data-id="${esc(n.from+'~'+n.to)}">Got it</button></div>`);
@@ -245,12 +287,18 @@ const byNew=(a,b)=>b.day<a.day?-1:b.day>a.day?1:b.at-a.at;
 function reactRow(p){return'<div class="row">'+EMO.map(e=>{const rs=Object.values(S.reacts).filter(r=>r.post===p.id&&r.e===e),mine=rs.some(r=>r.by===me);return`<button class="em" aria-pressed="${mine}" aria-label="React ${e}, ${rs.length} so far" data-a="react" data-e="${e}" data-id="${esc(p.id)}">${e}${rs.length?' '+rs.length:''}</button>`}).join('')+'</div>'}
 const tag=p=>p.type!=='promise'?'':p.status==='yes'?'<span class="pill y">Word accepted</span>':p.status==='no'?'<span class="pill n">Not counted</span>':'<span class="pill">Waiting for a yes</span>';
 const meta=p=>`${esc(p.kind)}${p.mins?', '+(+p.mins|0)+' min':''}. ${nice(p.day)}`;
-let feedN=24;
-function vWorkouts(){const ps=Object.values(S.posts).sort(byNew);if(!ps.length)return`<h1>No workouts yet</h1><p class="sub">Your first one lands here for the crew to see.</p>`;
-  return`<h1>${pl(ps.length,'workout')} so far</h1><div class="feed">`+ps.slice(0,feedN).map(p=>{const c=Object.values(S.comments).filter(x=>x.post===p.id).length;return`<article class="post"><div class="in"><div class="row"><span class="pic">${pic(p)}</span><div class="g"><b>${esc(P(p.by).name)}</b><br><span class="sm">${meta(p)}</span></div>${tag(p)}</div>${p.note?`<p>${esc(p.note)}</p>`:''}${reactRow(p)}<div><button class="btn" data-a="post" data-id="${esc(p.id)}">${c?pl(c,'comment'):'Comment'}</button></div></div></article>`}).join('')+'</div>'+(ps.length>feedN?'<div><button class="btn" data-a="more">Show older workouts</button></div>':'')}
+let feedN=60,feedR='30',feedP='',feedA='',feedB='';
+const FR=[['week','This week'],['last','Last week'],['30','Last 30 days'],['all','All'],['pick','Pick dates']];
+function feedSpan(){const T=today(),W=weekOf(T);return feedR==='week'?[W,T]:feedR==='last'?[add(W,-7),add(W,-1)]:feedR==='30'?[add(T,-29),T]:feedR==='pick'&&isDay(feedA)&&isDay(feedB)?[feedA,feedB].sort():['0000-01-01','9999-12-31']}
+function feedList(){const [a,b]=feedSpan(),ps=Object.values(S.posts).filter(p=>p.day>=a&&p.day<=b&&(!feedP||p.by===feedP)).sort(byNew);if(!ps.length)return'<p class="sub">No workouts in these dates.</p>';
+  const cc={},rc={},by=new Map(),mins=ps.reduce((n,p)=>n+p.mins,0);for(const c of Object.values(S.comments))cc[c.post]=(cc[c.post]||0)+1;for(const r of Object.values(S.reacts))if(EMO.includes(r.e))(rc[r.post]??={})[r.e]=(rc[r.post][r.e]||0)+1;
+  for(const p of ps.slice(0,feedN)){if(!by.has(p.day))by.set(p.day,[]);by.get(p.day).push(p)}
+  const row=p=>{const x=[...Object.entries(rc[p.id]||{}).map(([e,n])=>e+(n>1?' '+n:'')),cc[p.id]?pl(cc[p.id],'comment'):''].filter(Boolean).join('  ');return`<button class="fr" data-a="post" data-id="${esc(p.id)}"><span class="pic">${pic(p)}</span><span class="g"><b>${esc(P(p.by).name)}</b> ${esc(p.kind)}${p.mins?', '+hm(p.mins):''}${p.note?`<span class="fn">${esc(p.note)}</span>`:''}${x?`<span class="sm">${x}</span>`:''}</span>${tag(p)}</button>`};
+  return`<p class="sub">${pl(ps.length,'workout')}${mins?', '+hm(mins):''}</p><div class="fl">${[...by].map(([d,l])=>`<section><h2>${nice(d)}</h2><div class="card fc">${l.map(row).join('')}</div></section>`).join('')}</div>${ps.length>feedN?'<div><button class="btn" data-a="more">Show older workouts</button></div>':''}`}
+function vWorkouts(){const c=everyone();return`<h1>Workouts</h1><div class="chips" role="group" aria-label="Dates">${FR.map(([v,l])=>`<button class="chip" data-a="frange" data-v="${v}" aria-pressed="${v===feedR}">${l}</button>`).join('')}</div>${feedR==='pick'?`<div class="dates"><label class="f">From<input type="date" id="fa" value="${feedA}" max="${today()}"></label><label class="f">To<input type="date" id="fb" value="${feedB}" max="${today()}"></label></div>`:''}${c.length>1?`<div class="chips" role="group" aria-label="Who">${[['','Everyone'],...c.map(p=>[p.id,p.name])].map(([v,l])=>`<button class="chip" data-a="fwho" data-v="${esc(v)}" aria-pressed="${v===feedP}">${esc(l)}</button>`).join('')}</div>`:''}<div id="flist">${feedList()}</div>`}
 function stats(p,a,b){const ps=postsOf(p.id,a,b).filter(counts),k={};let m=0;for(const x of ps){k[x.kind]=(k[x.kind]||0)+1;m+=+x.mins||0}const top=Object.entries(k).sort((x,y)=>y[1]-x[1])[0];
   return{days:new Set(ps.map(x=>x.day)).size,mins:m,top:top?.[0]||'None yet'}}
-function vCalendar(){const a=month+'-01',d=toD(a),off=(d.getDay()+6)%7,len=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),b=month+'-'+pad(len),T=today(),cells=[];
+function vCalendar(){const a=month+'-01',d=toD(a),off=d.getDay(),len=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),b=month+'-'+pad(len),T=today(),cells=[];
   for(let i=0;i<off;i++)cells.push('<span></span>');
   for(let i=1;i<=len;i++){const k=month+'-'+pad(i),who=everyone().filter(p=>postsOf(p.id,k,k).some(counts)),u=who.map(p=>`<u style="--c:${col(p)}"></u>`).join('');
     cells.push(who.length?`<button class="cd ${k===T?'t':''}" data-a="dayview" data-v="${k}" aria-label="${fmt(k)}: ${esc(who.map(p=>p.name).join(' and '))}">${i}<i>${u}</i></button>`:`<span class="cd ${k===T?'t':''}">${i}</span>`)}
@@ -258,16 +306,55 @@ function vCalendar(){const a=month+'-01',d=toD(a),off=(d.getDay()+6)%7,len=new D
   return`<div class="top"><button class="btn" data-a="mon" data-v="-1" aria-label="Previous month">Back</button><h2>${d.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</h2><button class="btn" data-a="mon" data-v="1" aria-label="Next month" ${month>=T.slice(0,7)?'disabled':''}>Next</button></div>
   <div class="cal">${[0,1,2,3,4,5,6].map(i=>`<b>${dayName(i)}</b>`).join('')}${cells.join('')}</div>
   <h2>${rows.length>1&&lead.length===1?esc(lead[0].p.name)+' led the month':rows.length>1&&lead.length>1?'Tied at the top':'Month recap'}</h2><div class="two">${rows.map(r=>`<section class="card"><div class="row">${av(r.p,1)}<h3>${esc(r.p.name)}</h3></div><div class="stat"><div><b>${r.days}</b><span>workout days</span></div><div><b>${r.mins}</b><span>minutes logged</span></div><div><b>${r.yr}</b><span>days in ${y}</span></div><div><b>${r.best}</b><span>best week streak</span></div></div><p class="sm">Most often: ${esc(r.top)}</p></section>`).join('')}</div>`}
+/* ---------- stats ---------- */
+let statR='13',statP=null;
+const RANGES=[['4','4 weeks'],['13','3 months'],['52','12 months'],['all','All time']],DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],nf=n=>n.toLocaleString('en-US'),one=n=>(Math.round(n*10)/10).toString(),gap=(a,b)=>Math.round((toD(b)-toD(a))/864e5);
+const hm=m=>m>=60?Math.floor(m/60)+'h'+(m%60?' '+m%60+'m':''):m+'m';
+function span(p){const T=today(),W=weekOf(T),first=[weekOf(p.joined),...Object.values(S.posts).filter(x=>x.by===p.id).map(x=>weekOf(x.day))].sort()[0];return statR==='all'?{a:first,b:T,first}:{a:add(W,-7*(+statR-1)),b:T,first}}
+/* Longest and current run of days in a row. Today still counts as open until it ends. */
+function dayRuns(set){const ds=[...set].sort();let best=0,r=0,last='';for(const d of ds){r=last&&add(last,1)===d?r+1:1;best=Math.max(best,r);last=d}return{best,now:last>=add(today(),-1)?r:0}}
+function figures(p){const {a,b,first}=span(p),from=a<first?first:a,ps=postsOf(p.id,a,b).filter(counts),set=new Set(ps.map(x=>x.day)),timed=ps.filter(x=>x.mins>0),mins=timed.reduce((n,x)=>n+x.mins,0),wk=Math.max(1,(gap(from,b)+1)/7),all=postsOf(p.id,'0000-01-01',b).filter(counts);
+  const ws=weeksSince(from).map(w=>week(p,w).state),hit=ws.filter(x=>x==='hit').length,miss=ws.filter(x=>x==='miss').length;let diff=null;
+  if(statR!=='all'){const n=7*+statR;if(first<=add(a,-n))diff=set.size-new Set(postsOf(p.id,add(a,-n),add(b,-n)).filter(counts).map(x=>x.day)).size}
+  return{a,b,from,first,ps,set,timed,mins,avg:set.size/wk,hit,miss,diff,all,runs:dayRuns(new Set(all.map(x=>x.day))),wks:streak(p)}}
+/* Bars are weeks for short ranges, months for longer ones, and years once there are more than two years. */
+function buckets(p,f){const out=[],sum=(a,b)=>{const ps=f.ps.filter(x=>x.day>=a&&x.day<=b);return{n:new Set(ps.map(x=>x.day)).size,m:ps.reduce((t,x)=>t+x.mins,0)}},long=gap(f.from,f.b)>91;
+  if(!long&&statR!=='52')for(const w of weeksSince(statR==='all'?f.from:f.a)){const s=week(p,w);out.push({...sum(w,add(w,6)),l:fmt(w,{month:'numeric',day:'numeric'}),t:'Week of '+fmt(w),g:s.inn?s.goal:0})}
+  else{let d=toD(statR==='52'?add(f.b,-335).slice(0,7)+'-01':f.from.slice(0,7)+'-01');const yr=gap(key(d),f.b)>730;for(let i=0;i<60&&key(d)<=f.b;i++){const y=d.getFullYear(),m=d.getMonth(),e=yr?new Date(y,11,31):new Date(y,m+1,0);out.push({...sum(key(d),key(e)),l:yr?String(y):d.toLocaleDateString('en-US',{month:'short'}),t:yr?String(y):d.toLocaleDateString('en-US',{month:'long',year:'numeric'}),g:0});d=yr?new Date(y+1,0,1):new Date(y,m+1,1)}}
+  return out}
+const nice10=m=>{for(const s of [1,2,3,4,5,7,10,14,20,30,40,60,90,120,180,240,300,450,600,900,1200,1800,2400,3600,6000,12000,30000])if(s>=m)return s;return m};
+function bars(id,bs,k,say,axis,goal){const top=nice10(Math.max(1,...bs.map(b=>Math.max(b[k],goal?b.g:0)))),each=Math.ceil(bs.length/(bs.length>7?6:7)),last=bs[bs.length-1];
+  return`<p class="sm say" id="say-${id}" aria-live="polite">${say(last)}</p><div class="plot"><span class="ax" style="bottom:100%">${axis(top)}</span><div class="cols">${bs.map(b=>`<button class="cb" data-a="say" data-id="${id}" data-tip="${esc(say(b))}" aria-label="${esc(say(b))}">${b[k]?`<i style="height:${b[k]/top*100}%"></i>`:''}${goal&&b.g?`<u style="bottom:${b.g/top*100}%"></u>`:''}</button>`).join('')}</div></div><div class="xs">${bs.map((b,i)=>`<span>${i%each===0?`<b${i===bs.length-1&&i?' class="r"':''}>${esc(b.l)}</b>`:''}</span>`).join('')}</div>`}
+const rowsBar=list=>{const m=Math.max(1,...list.map(x=>x[1]));return`<div class="hb">${list.map(([l,n,x])=>`<span>${esc(l)}</span><div class="ht"><i style="width:${n/m*100}%"></i></div><b>${esc(x??n)}</b>`).join('')}</div>`};
+function vStats(){const c=crew(),p=c.find(x=>x.id===statP)||P(me),f=figures(p),bs=buckets(p,f),you=p.id===me,kinds={},wd=[0,0,0,0,0,0,0];
+  for(const x of f.ps)kinds[x.kind]=(kinds[x.kind]||0)+1;for(const d of f.set)wd[toD(d).getDay()]++;
+  const ks=Object.entries(kinds).sort((a,b)=>b[1]-a[1]),bestD=Math.max(...wd),tops=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'].filter((_,i)=>wd[i]===bestD),name=esc(p.name),tile=(v,l,s)=>`<div><b>${v}</b><span>${l}</span>${s?`<span class="mini">${s}</span>`:''}</div>`;
+  const pick=`<div class="chips" role="group" aria-label="Time range">${RANGES.map(([v,l])=>`<button class="chip" data-a="srange" data-v="${v}" aria-pressed="${v===statR}">${l}</button>`).join('')}</div>${c.length>1?`<div class="chips" role="group" aria-label="Whose stats">${c.map(x=>`<button class="chip" data-a="sperson" data-v="${esc(x.id)}" aria-pressed="${x.id===p.id}">${esc(x.name)}</button>`).join('')}</div>`:''}`;
+  if(!f.all.length)return`<h1>${you?'Your stats start with one workout':'No stats for '+name+' yet'}</h1>${pick}<p class="sub">Charts and records fill in as workouts are logged.</p>`;
+  const wkBest={};for(const d of new Set(f.all.map(x=>x.day)))wkBest[weekOf(d)]=(wkBest[weekOf(d)]||0)+1;const bw=Object.entries(wkBest).sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?1:-1))[0],mo={};for(const d of new Set(f.all.map(x=>x.day)))mo[d.slice(0,7)]=(mo[d.slice(0,7)]||0)+1;
+  const bm=Object.entries(mo).sort((a,b)=>b[1]-a[1])[0],lw=[...f.all].sort((a,b)=>b.mins-a.mins)[0],allM=f.all.reduce((n,x)=>n+x.mins,0),weekly=bs.some(b=>b.g),unit=weekly?'week':bs.some(b=>/^\d+$/.test(b.l))?'year':'month';
+  const days=new Map();for(const x of f.all)days.set(x.day,(days.get(x.day)||0)+(x.mins||0));const H0=add(weekOf(today()),-7*25);
+  const grid=Array.from({length:26},(_,w)=>[0,1,2,3,4,5,6].map(i=>{const d=add(H0,w*7+i);return d>today()?'<i class="no"></i>':`<i class="${days.has(d)?days.get(d)>=45?'h3':days.get(d)>=20?'h2':'h1':''}" title="${fmt(d)}${days.has(d)?', worked out':''}"></i>`}).join('')).join('');
+  return`<div><h1>${one(f.avg)} workout days a week</h1><p class="sub">${you?'You':name}, ${fmt(f.from,{month:'short',day:'numeric',year:'numeric'})} to today.</p></div>${pick}
+  <section class="card"><div class="stat">${tile(f.set.size,'workout days',f.diff===null?'':f.diff===0?'Same as the period before':Math.abs(f.diff)+(f.diff>0?' more':' fewer')+' than the period before')}${tile(f.hit+f.miss?Math.round(f.hit/(f.hit+f.miss)*100)+'%':'None yet','of weekly goals hit',f.hit+f.miss?`${f.hit} of ${pl(f.hit+f.miss,'week')}`:'')}${tile(hm(f.mins),'total time',f.timed.length<f.ps.length?`${f.ps.length-f.timed.length} logged without minutes`:'')}${tile(f.timed.length?hm(Math.round(f.mins/f.timed.length)):'None yet','average workout')}${tile(f.wks.now,'week streak now','Best: '+f.wks.best)}${tile(f.runs.now,'day streak now','Best: '+f.runs.best)}</div></section>
+  <div class="two"><section class="card"><h2>Workout days per ${unit}</h2>${bars('d',bs,'n',b=>`${b.t}: ${pl(b.n,'day')}${b.g?`, goal ${b.g}`:''}`,t=>pl(t,'day'),weekly)}${weekly?'<p class="sm"><span class="gk"></span>Weekly goal</p>':''}</section>
+  <section class="card"><h2>Time per ${unit}</h2>${f.mins?bars('m',bs,'m',b=>`${b.t}: ${hm(b.m)}`,t=>hm(t)):'<p class="sub">Add minutes when you log a workout to see this.</p>'}</section>
+  <section class="card"><h2>${bestD?tops.length>2?'Days of the week':tops.join(' and ')+(tops.length>1?' are the busiest days':' is the busiest day'):'Days of the week'}</h2>${rowsBar(DAYS.map((d,i)=>[d,wd[i]]))}</section>
+  <section class="card"><h2>${(l=>l.length===1?esc(l[0][0])+' leads the mix':l.length===2?esc(l[0][0]+' and '+l[1][0])+' lead the mix':'Kinds of workout')(ks.filter(k=>k[1]===ks[0][1]))}</h2>${ks.length?rowsBar(ks.map(([k,n])=>[k,n,n+' ('+Math.round(n/f.ps.length*100)+'%)'])):'<p class="sub">Nothing logged in this period.</p>'}</section></div>
+  <section class="card"><h2>Last 26 weeks, day by day</h2><div class="heat" role="img" aria-label="${pl([...days.keys()].filter(d=>d>=H0).length,'workout day')} in the last 26 weeks">${grid}</div><p class="sm hk"><span><i class="h1"></i>Under 20 min or no time</span><span><i class="h2"></i>20 to 44 min</span><span><i class="h3"></i>45 min or more</span></p></section>
+  ${c.length>1?(()=>{const g=c.map(x=>({x,f:figures(x)})),rw=(l,fn)=>`<tr><th scope="row">${l}</th>${g.map(q=>`<td>${fn(q)}</td>`).join('')}</tr>`;return`<section class="card"><h2>Side by side</h2><div class="tb"><table><thead><tr><th></th>${g.map(q=>`<th scope="col">${esc(q.x.name)}</th>`).join('')}</tr></thead><tbody>${rw('Workout days',q=>q.f.set.size)}${rw('Days a week',q=>one(q.f.avg))}${rw('Goals hit',q=>q.f.hit+q.f.miss?q.f.hit+' of '+(q.f.hit+q.f.miss):'0')}${rw('Total time',q=>hm(q.f.mins))}${rw('Week streak',q=>q.f.wks.now)}${rw('Best streak',q=>q.f.wks.best)}</tbody></table></div></section>`})():''}
+  <section class="card"><h2>All-time records</h2><div class="stat">${tile(pl(bw[1],'day'),'best week','Week of '+fmt(bw[0]))}${tile(pl(bm[1],'day'),'best month',fmt(bm[0]+'-01',{month:'long',year:'numeric'}))}${lw.mins?tile(hm(lw.mins),'longest workout',esc(lw.kind)+', '+fmt(lw.day)):''}${tile(nf(f.all.length),'workouts logged',allM?hm(allM)+' in total':'')}</div></section>
+  <details class="card"><summary>Show the chart numbers</summary><div class="tb"><table><thead><tr><th scope="col">${unit[0].toUpperCase()+unit.slice(1)}</th><th scope="col">Days</th><th scope="col">Time</th></tr></thead><tbody>${[...bs].reverse().map(b=>`<tr><th scope="row">${esc(b.t)}</th><td>${b.n}${b.g?' of '+b.g:''}</td><td>${hm(b.m)}</td></tr>`).join('')}</tbody></table></div></details>`}
 function vDeals(){const w=weekOf(today()),r=rule(w),os=allOwed(),open=os.filter(o=>!o.paid&&!o.fund),done=os.filter(o=>o.paid&&!o.fund),fund=os.filter(o=>o.fund).reduce((a,o)=>a+o.fee,0)-Object.values(S.crew).filter(x=>x.spent).reduce((a,x)=>a+x.spent,0),solo=!others().length;
   const line=o=>`<div class="li">${av(o.p,1)}<div class="g"><b>${esc(o.p.name)}: ${esc(o.stake||'no stake was set')}</b><br><span class="sm">Week of ${fmt(o.w)}, ${o.n} of ${o.goal}</span></div>${o.paid?'<span class="pill y">Settled</span>':o.p.id!==me||solo?`<button class="btn" data-a="paid" data-id="${esc(o.id)}">Mark settled</button>`:'<span class="pill">Your turn to pay up</span>'}</div>`;
   const ts=Object.values(S.treats).sort((a,b)=>b.at-a.at).map(t=>{const u=together(t.from),n=Math.min(t.target,u.best>=t.target?t.target:u.now),won=u.best>=t.target||t.done;return`<div class="li"><div class="g"><b>${esc(t.title)}</b><br><span class="sm">${t.done?'Enjoyed '+fmt(t.done):won?'Earned. Go enjoy it.':`${n} of ${pl(t.target,'week')} in a row`}</span><div class="track" style="margin-top:8px"><i style="width:${won?100:n/t.target*100}%"></i></div></div>${won&&!t.done?`<button class="btn p" data-a="treatdone" data-id="${esc(t.id)}">Enjoyed it</button>`:''}<button class="btn" data-a="treatdel" data-id="${esc(t.id)}" aria-label="Remove ${esc(t.title)}">Remove</button></div>`}).join('');
   return`<h1>${open.length?pl(open.length,'debt')+' to settle':'All settled up'}</h1><div class="two"><section class="card"><h2>This week's stakes</h2><div>${crew().map(p=>{const s=week(p,w);return`<div class="li">${av(p,1)}<div class="g"><b>${esc(p.name)}</b><br><span class="sm">${r.type==='fund'?'$'+(+r.fee||0)+' into the fund':esc(s.stake||'No stake set')}</span></div><span class="pill ${s.hit?'y':''}">${s.hit?'Safe':s.n+' of '+s.goal}</span></div>`}).join('')}</div><p class="sm">${{each:'Anyone who misses their goal owes their own stake.',last:'If anyone misses, whoever finished furthest behind pays.',fund:'Every miss adds to the shared fund.'}[r.type]||''}</p><div class="row"><button class="btn" data-a="terms">Change my goal or stake</button><button class="btn" data-a="rules">Change who pays</button></div></section>
   <section class="card"><h2>Treats to earn together</h2><p class="sm">Pick a reward and how many weeks in a row everyone has to hit their goal.</p>${ts?`<div>${ts}</div>`:''}<div><button class="btn p" data-a="treat">Add a treat</button></div></section>
   ${fund>0||r.type==='fund'?`<section class="card"><h2>Crew fund: $${Math.max(0,fund)}</h2><p class="sm">This only keeps count. No money moves through the app.</p>${fund>0?'<div><button class="btn" data-a="spend" data-v="'+fund+'">We spent it, reset to $0</button></div>':''}</section>`:''}
-  <section class="card"><h2>Who owes what</h2>${open.length||done.length?`<div>${open.map(line).join('')}${done.slice(0,10).map(line).join('')}</div>`:'<p class="sub">Nobody has missed a week. Debts show up here after Sunday.</p>'}</section></div>`}
+  <section class="card"><h2>Who owes what</h2>${open.length||done.length?`<div>${open.map(line).join('')}${done.slice(0,10).map(line).join('')}</div>`:'<p class="sub">Nobody has missed a week. Debts show up here after Saturday.</p>'}</section></div>`}
 function vCrew(){const c=crew();return`<h1>${esc(S.crew.main?.name||'Your crew')}</h1><section class="card"><div>${c.map(p=>{const s=streak(p),t=at(p.terms,weekOf(today()));return`<div class="li">${av(p)}<div class="g"><b>${esc(p.name)}${p.id===me?' (you)':''}</b><br><span class="sm">${pl(t.goal,'workout')} a week. Best streak: ${pl(s.best,'week')}</span></div>${p.id===me?'<button class="btn" data-a="profile">Edit</button>':''}</div>`}).join('')}</div><div class="row"><button class="btn" data-a="rename">Name the crew</button></div></section>
   ${PHONE?Net.crewHtml():`<div class="two"><section class="card"><h2>Invite someone</h2><ol style="margin:0;padding-left:20px"><li>They need their own Claude account.</li><li>Press Share on this page and enter their email.</li><li>Choose Editor, so they can save workouts.</li><li>They open the link and set their own deal.</li></ol><p class="sm">Only invite people you trust. An Editor sees every workout and comment here and can also change this page. Leave the public link off to keep the crew to people you chose. Room for ${Math.max(0,6-c.length)} more.</p></section>
-  <section class="card"><h2>Your privacy</h2><p class="sm">Everything you post is seen by the people you invite and nobody else. The app has no photos and never asks for your location. What is saved is your names, goals, workouts, notes and comments.</p>`}<label class="f">Color theme<select id="theme">${THEMES.map(t=>`<option value="${t}" ${t===theme?'selected':''}>${t==='auto'?'Match my device':t[0].toUpperCase()+t.slice(1)}</option>`).join('')}</select></label><div class="row"><button class="btn bad" data-a="leave">Leave this crew</button>${PHONE?'<button class="btn bad" data-a="wipe">Erase this phone\'s copy</button>':''}</div></section></div>`}
+  <section class="card"><h2>Your privacy</h2><p class="sm">Everything you post is seen by the people you invite and nobody else. The app has no photos and never asks for your location. What is saved is your names, goals, workouts, notes and comments.</p>`}<label class="f">Color theme<select id="theme">${THEMES.map(t=>`<option value="${t}" ${t===theme?'selected':''}>${t==='auto'?'Match my device':t[0].toUpperCase()+t.slice(1)}</option>`).join('')}</select></label><div class="row"><button class="btn bad" data-a="leave">Leave this crew</button>${PHONE?'<button class="btn bad" data-a="wipe">Erase this crew from my phone</button>':''}</div></section></div>`}
 function vJoin(){const c=crew(),full=c.length>=6;return`<div><h1>Work out, or pay up</h1><p class="sub">Pick how many workouts you'll do each week and what you owe if you miss. Log each workout so your people can see it.</p></div>
   <div class="card" style="padding:0;overflow:hidden"><div style="display:grid;grid-template-columns:repeat(4,1fr)">${['Run','Weights','Yoga','Bike'].map((k,i)=>`<div style="aspect-ratio:1">${art(k,COLORS[i]).replace('<svg','<svg style="width:100%;height:100%;display:block"')}</div>`).join('')}</div></div>
   ${full?'<p class="note">This crew already has 6 people, which is the limit.</p>':`${c.length?`<p class="note">Already in: ${esc(c.map(p=>p.name).join(', '))}</p>`:''}<div class="row"><button class="btn p" data-a="join">Set up my deal</button>${PHONE?Net.joinHtml():''}<button class="btn" data-a="demo">Look at an example first</button></div>`}${PHONE?Net.startNote():''}`}
@@ -280,13 +367,13 @@ const goalF=()=>`<div class="f">Workouts each week${chips('goal',[1,2,3,4,5,6,7]
 const stakeF=()=>`<label class="f">If I miss, I owe<input type="text" id="f_stake" maxlength="80" value="${esc(draft.stake)}" placeholder="Buys coffee"></label><div class="chips">${STAKES.map(s=>`<button type="button" class="chip" data-a="stake" data-v="${s}">${s}</button>`).join('')}</div>`;
 const whoF=()=>`<label class="f">Name your crew will see<input type="text" id="f_name" maxlength="24" value="${esc(draft.name)}" autocomplete="nickname"></label><div class="f">Your color<div class="chips">${COLORS.map((c,i)=>`<button type="button" class="sw" style="--c:${c}" data-a="chip" data-k="color" data-v="${i}" aria-label="Color ${i+1}" aria-pressed="${draft.color==i}"></button>`).join('')}</div></div>`;
 const SHEETS={...(PHONE?Net.sheets:{}),
-log(){const e=draft.edit,late=draft.day!==today();return shell(e?'Edit workout':'Log a workout',(e?'':`<div class="f">When${chips('day',[0,1,2,3,4,5,6].map(i=>add(today(),-i)).filter(d=>d>=weekOf(P(me).joined)).map(d=>[d,nice(d)]),draft.day)}</div>`)+
-  (late&&!e&&others().length?`<p class="note">For an earlier day you give your word, and someone in the crew decides if it counts.</p>`:'')+
-  `<div class="f">What did you do?${chips('kind',KINDS.map(k=>[k,k]),draft.kind)}</div><label class="f">Minutes, if you know<input type="number" id="f_mins" inputmode="numeric" min="1" max="999" value="${esc(draft.mins)}"></label><label class="f">Note<input type="text" id="f_note" maxlength="200" value="${esc(draft.note)}"></label><button type="button" class="btn p" id="save" data-a="savelog">${e?'Save changes':late&&others().length?'Give my word':'Post it'}</button>`)},
+log(){const e=draft.edit,late=draft.day<weekOf(today());return shell(e?'Edit workout':'Log a workout',(e?'':`<div class="f">When${chips('day',[0,1,2,3,4,5,6].map(i=>add(today(),-i)).filter(d=>d>=weekOf(P(me).joined)).map(d=>[d,nice(d)]),draft.day)}</div>`)+
+  (late&&!e&&others().length?`<p class="note">That week is over, so you give your word and someone in the crew decides if it counts.</p>`:'')+
+  `<div class="f">What did you do?${chips('kind',KINDS.map(k=>[k,k]),draft.kind)}</div><label class="f">Minutes, if you know<input type="number" id="f_mins" inputmode="numeric" min="1" max="999" value="${esc(draft.mins)}"></label><label class="f">Note<input type="text" id="f_note" maxlength="200" value="${esc(draft.note)}"></label>${e||!PHONE||demo?'':Net.alsoHtml(draft.day)}<button type="button" class="btn p" id="save" data-a="savelog">${e?'Save changes':late&&others().length?'Give my word':'Post it'}</button>`)},
 join(){return shell('Set up my deal',whoF()+goalF()+stakeF()+'<p class="sm">If you start partway through a week, that first week can only help you.</p><button type="button" class="btn p" id="save" data-a="savejoin">Shake on it</button>')},
 profile(){return shell('Edit my details',whoF()+'<button type="button" class="btn p" id="save" data-a="saveprofile">Save</button>')},
-terms(){return shell('My goal and stake',goalF()+stakeF()+`<p class="note">Changes start Monday, ${fmt(add(weekOf(today()),7))}, so nobody can dodge this week's deal.</p><button type="button" class="btn p" id="save" data-a="saveterms">Save</button>`)},
-rules(){return shell('Who pays when someone misses?',chips('type',[['each','Each person who misses'],['last','Only whoever is last'],['fund','Misses go in a fund']],draft.type)+(draft.type==='fund'?`<label class="f">Dollars per miss<input type="number" id="f_fee" inputmode="numeric" min="1" max="500" value="${esc(draft.fee)}"></label><p class="sm">The app only keeps count. No money moves.</p>`:'')+`<p class="note">This starts Monday, ${fmt(add(weekOf(today()),7))}, for the whole crew.</p><button type="button" class="btn p" id="save" data-a="saverules">Save</button>`)},
+terms(){return shell('My goal and stake',goalF()+stakeF()+`<p class="note">Changes start Sunday, ${fmt(add(weekOf(today()),7))}, so nobody can dodge this week's deal.</p><button type="button" class="btn p" id="save" data-a="saveterms">Save</button>`)},
+rules(){return shell('Who pays when someone misses?',chips('type',[['each','Each person who misses'],['last','Only whoever is last'],['fund','Misses go in a fund']],draft.type)+(draft.type==='fund'?`<label class="f">Dollars per miss<input type="number" id="f_fee" inputmode="numeric" min="1" max="500" value="${esc(draft.fee)}"></label><p class="sm">The app only keeps count. No money moves.</p>`:'')+`<p class="note">This starts Sunday, ${fmt(add(weekOf(today()),7))}, for the whole crew.</p><button type="button" class="btn p" id="save" data-a="saverules">Save</button>`)},
 treat(){return shell('Add a treat',`<label class="f">What do you get?<input type="text" id="f_title" maxlength="60" value="${esc(draft.title)}" placeholder="Fancy dinner out"></label><div class="f">Weeks in a row${chips('target',[2,3,4,6,8,12].map(n=>[n,n]),draft.target)}</div><p class="sm">Counting starts with this week.</p><button type="button" class="btn p" id="save" data-a="savetreat">Add it</button>`)},
 rename(){return shell('Name the crew',`<label class="f">Crew name<input type="text" id="f_crew" maxlength="30" value="${esc(draft.crew)}"></label><button type="button" class="btn p" id="save" data-a="savecrew">Save</button>`)},
 nudge(){return shell('Nudge '+esc(P(draft.to).name),`<p class="sm">They'll see it the next time they open the app.</p><div class="chips">${NUDGES.map(n=>`<button type="button" class="chip" data-a="stakeN" data-v="${esc(n)}">${n}</button>`).join('')}</div><label class="f">Message<input type="text" id="f_msg" maxlength="120" value="${esc(draft.msg)}"></label><button type="button" class="btn p" id="save" data-a="savenudge">Send nudge</button>`)},
@@ -302,22 +389,27 @@ function open(n,d){if(d)draft=d;sheet=n;dlg.innerHTML=SHEETS[n]();if(!dlg.open)d
 function close(){sheet=null;draft={};if(dlg.open)dlg.close();render()}
 dlg.addEventListener('cancel',e=>{e.preventDefault();close()});
 dlg.addEventListener('submit',e=>{e.preventDefault();$('#save')?.click()});
-let tt;function toast(m){const t=$('#toast');t.textContent=m;try{t.hidePopover();t.showPopover()}catch(e){}clearTimeout(tt);tt=setTimeout(()=>{try{t.hidePopover()}catch(e){}},4000)}
+/* Messages get their own space: under the tabs, or beside the button in an open sheet. They never cover anything. */
+let tt;function toast(m){clearTimeout(tt);const h=$('#toast');h.hidden=true;$('#smsg')?.remove();if(dlg.open){const d=document.createElement('p');d.id='smsg';d.className='note';d.setAttribute('role','alert');d.textContent=m;const b=$('#save');b?(b.closest('.row')||b).before(d):dlg.firstElementChild?.append(d);d.scrollIntoView({block:'nearest'})}else{h.textContent=m;h.hidden=false}
+  tt=setTimeout(()=>{h.hidden=true;$('#smsg')?.remove()},4000)}
 
 /* ---------- drawing ---------- */
-function render(){const inn=me&&S.people[me]&&!S.people[me].left,ready=mode==='on'||demo;$('#nav').hidden=$('#logbtn').hidden=!(ready&&inn);
+function render(){if(tab==='workouts'&&$('#flist')&&document.activeElement?.type==='date'){$('#flist').innerHTML=feedList();return}
+  if(feedP&&!S.people[feedP])feedP='';const inn=me&&S.people[me]&&!S.people[me].left,ready=mode==='on'||demo;$('#nav').hidden=$('#logbtn').hidden=!(ready&&inn);
   $('#who').textContent=ready&&inn?(S.crew.main?.name||crew().map(p=>p.name).join(' and ')):'Workout deals with your people';
+  $('#swap').hidden=!(PHONE&&ready&&!demo&&(inn||Net.hasMore()));$('#swap').textContent=PHONE&&!$('#swap').hidden?Net.waitingElsewhere()?'Crews (new)':'Crews':'';
   $('#nav').innerHTML=TABS.map(([k,l])=>`<button data-a="tab" data-v="${k}" ${k===tab?'aria-current="page"':''}>${l}</button>`).join('');
   const top=(PHONE&&!demo?Net.note():'')+(demo?'<div class="note"><span><b>This is an example.</b> Sam and Alex are made up, and nothing you do here is saved.</span><button class="btn p" data-a="undemo">Leave the example</button></div>':'')+(stale&&!demo?'<p class="note">Having trouble reaching your saved workouts. This may be out of date.</p>':'');
-  $('#main').innerHTML=top+(!ready?mode==='load'?'<p class="sub">Opening your crew…</p>':`<h1>Can't open your crew here</h1><p class="sub">Your workouts are saved in Claude, so open this page while signed in to claude.ai or the Claude app.</p><div><button class="btn" data-a="demo">Look at an example</button></div>`:!inn?vJoin():{week:vWeek,workouts:vWorkouts,calendar:vCalendar,deals:vDeals,crew:vCrew}[tab]());
+  $('#main').innerHTML=top+(!ready?mode==='load'?'<p class="sub">Opening your crew…</p>':`<h1>Can't open your crew here</h1><p class="sub">Your workouts are saved in Claude, so open this page while signed in to claude.ai or the Claude app.</p><div><button class="btn" data-a="demo">Look at an example</button></div>`:!inn?vJoin():{week:vWeek,workouts:vWorkouts,calendar:vCalendar,stats:vStats,deals:vDeals,crew:vCrew}[tab]());
   if(sheet==='post')pinfo()}
 
 /* ---------- actions ---------- */
 const nextWeek=()=>add(weekOf(today()),7);
 function newTerms(p,t){const w=nextWeek();return[...p.terms.filter(x=>x.from<w),{from:w,...t}]}
 const A={...(PHONE?Net.actions:{}),
-tab(b){tab=b.dataset.v;render();scrollTo(0,0)},more(){feedN+=24;render()},
+tab(b){tab=b.dataset.v;render();scrollTo(0,0)},more(){feedN+=60;render()},frange(b){feedR=b.dataset.v;feedN=60;if(feedR==='pick'&&!feedA){feedA=add(today(),-6);feedB=today()}render()},fwho(b){feedP=b.dataset.v;feedN=60;render()},
 mon(b){const d=toD(month+'-01');d.setMonth(d.getMonth()+ +b.dataset.v);month=key(d).slice(0,7);render()},
+srange(b){statR=b.dataset.v;render()},sperson(b){statP=b.dataset.v;render()},say(b){$('#say-'+b.dataset.id).textContent=b.dataset.tip;for(const x of b.parentNode.children)x.classList.toggle('on',x===b)},
 dayview(b){open('day',{day:b.dataset.v})},post(b){open('post',{id:b.dataset.id})},close,
 log(){open('log',{day:today(),kind:'Weights'})},join(){open('join',{goal:3,color:[0,1,2,3,4,5].find(i=>!crew().some(p=>p.color===i))??0,name:S.people[me]?.name||''})},
 profile(){const p=P(me);open('profile',{name:p.name,color:p.color})},terms(){const t=at(P(me).terms,nextWeek());open('terms',{goal:t.goal,stake:t.stake})},
@@ -327,9 +419,9 @@ stake(b){$('#f_stake').value=b.dataset.v},stakeN(b){$('#f_msg').value=b.dataset.
 async savejoin(){keep();const n=draft.name.trim();if(!n)return toast('Add a name first');if(crew().length>=6)return toast('This crew is full');if(PHONE)Net.ensure();const T=today();
   if(await put('people',me,{id:me,name:n,color:draft.color,joined:T,terms:[{from:weekOf(T),goal:draft.goal,stake:draft.stake.trim()}],at:Date.now()})){tab='week';close();toast('Deal made')}},
 async saveprofile(){keep();if(!draft.name.trim())return toast('Add a name first');if(await put('people',me,{...P(me),name:draft.name.trim(),color:draft.color}))close()},
-async saveterms(){keep();if(await put('people',me,{...P(me),terms:newTerms(P(me),{goal:draft.goal,stake:draft.stake.trim()})})){close();toast('Starts next Monday')}},
-async saverules(){keep();const c=S.crew.main||{},w=nextWeek(),old=c.rules||[{from:'2000-01-03',type:'each',fee:5}];if(draft.type==='fund'&&!(+draft.fee>0))return toast('Enter the dollars per miss');
-  if(await put('crew','main',{...c,rules:[...old.filter(x=>x.from<w),{from:w,type:draft.type,fee:Math.min(500,Math.round(+draft.fee)||5)}]})){close();toast('Starts next Monday')}},
+async saveterms(){keep();if(await put('people',me,{...P(me),terms:newTerms(P(me),{goal:draft.goal,stake:draft.stake.trim()})})){close();toast('Starts next Sunday')}},
+async saverules(){keep();const c=S.crew.main||{},w=nextWeek(),old=c.rules||[{from:'2000-01-02',type:'each',fee:5}];if(draft.type==='fund'&&!(+draft.fee>0))return toast('Enter the dollars per miss');
+  if(await put('crew','main',{...c,rules:[...old.filter(x=>x.from<w),{from:w,type:draft.type,fee:Math.min(500,Math.round(+draft.fee)||5)}]})){close();toast('Starts next Sunday')}},
 async savecrew(){keep();if(await put('crew','main',{...(S.crew.main||{}),name:draft.crew.trim()}))close()},
 async savetreat(){keep();if(!draft.title.trim())return toast('Say what the treat is');const id=uid();if(await put('treats',id,{id,title:draft.title.trim(),target:draft.target,from:weekOf(today()),by:me,at:Date.now()}))close()},
 async treatdone(b){await put('treats',b.dataset.id,{...S.treats[b.dataset.id],done:today()})},
@@ -349,27 +441,28 @@ leave(){open('sure',{q:'Leave this crew?',why:'Your past workouts stay until you
 async yes(){const g=draft.go;close();if(g)await g()},
 async savelog(){keep();const mins=Math.min(999,Math.max(0,Math.round(+draft.mins)||0)),note=draft.note.trim();
   if(draft.edit){if(await put('posts',draft.edit,{...S.posts[draft.edit],kind:draft.kind,mins,note}))close();return}
-  const id=uid(),late=draft.day!==today(),p={id,by:me,day:draft.day,kind:draft.kind,mins,note,at:Date.now(),type:late?'promise':'log'};if(late)p.status=others().length?'wait':'yes';
-  if(await put('posts',id,p)){close();toast(late&&p.status==='wait'?'Waiting for the crew to say yes':week(P(me),weekOf(today())).hit?'Posted. You hit your goal':'Posted')}},
+  const id=uid(),late=draft.day<weekOf(today()),p={id,by:me,day:draft.day,kind:draft.kind,mins,note,at:Date.now(),type:late?'promise':'log'};if(late)p.status=others().length?'wait':'yes';
+  if(await put('posts',id,p)){const more=PHONE&&!demo?Net.alsoSave(p):0;close();toast(more?'Posted to '+pl(more+1,'crew'):late&&p.status==='wait'?'Waiting for the crew to say yes':week(P(me),weekOf(today())).hit?'Posted. You hit your goal':'Posted')}},
 demo(){live={S,me};demo=true;sample();tab='week';render()},undemo(){demo=false;S=live.S;me=live.me;live=null;tab='week';month=today().slice(0,7);render()}};
 let busy=false;
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(!f)return;
   if(!/^(save(?!file)|yes|vote|paid|react|seen|treatdone|delc)/.test(b.dataset.a))return f(b);
   if(busy)return;busy=true;b.disabled=true;try{await f(b)}finally{busy=false;b.disabled=false}});
-document.addEventListener('change',async e=>{const t=e.target;if(t.id==='theme'){theme=t.value;applyTheme();try{localStorage.setItem('ml-theme',theme)}catch(x){}}});
+for(const ev of ['pointerover','focusin'])document.addEventListener(ev,e=>{const b=e.target.closest?.('.cb');if(b)A.say(b)});
+document.addEventListener('change',async e=>{const t=e.target;if(t.id==='fa'||t.id==='fb'){if(t.id==='fa')feedA=t.value;else feedB=t.value;$('#flist').innerHTML=feedList()}if(t.id==='theme'){theme=t.value;applyTheme();try{localStorage.setItem('ml-theme',theme)}catch(x){}}});
 
 /* ---------- themes ---------- */
 const THEMES=['auto','white','light','dark','red','orange','yellow','green','blue','purple','pink'];let theme='auto';try{theme=localStorage.getItem('ml-theme')||'auto'}catch(e){}if(!THEMES.includes(theme))theme='auto';
 function applyTheme(){const c=document.documentElement.classList;for(const x of [...c])if(x.startsWith('th-'))c.remove(x);if(theme!=='auto')c.add('th-'+theme)}applyTheme();
 
 /* ---------- made-up example ---------- */
-function sample(){S=blank();me='a';const T=today(),W=weekOf(T),J=add(W,-42),n=(toD(T).getDay()+6)%7;
+function sample(){S=blank();me='a';const T=today(),W=weekOf(T),J=add(W,-126),n=toD(T).getDay();
   S.people={a:{id:'a',name:'Sam',color:0,joined:J,terms:[{from:J,goal:3,stake:'Cooks dinner'}]},b:{id:'b',name:'Alex',color:1,joined:J,terms:[{from:J,goal:4,stake:'Washes the car'}]}};
   const ad=(by,day,kind,mins,note,x)=>{if(day>T)return;const id='x'+Object.keys(S.posts).length;S.posts[id]={id,by,day,kind,mins,note:note||'',at:toD(day).getTime(),type:'log',...x};return id};
-  for(let w=-6;w<0;w++){const m=add(W,w*7);[0,2,5].forEach((d,i)=>ad('a',add(m,d),['Run','Weights','Yoga'][i],[32,45,30][i]));[0,1,3,6].slice(0,w===-5?2:4).forEach((d,i)=>ad('b',add(m,d),['Bike','Weights','Swim','Walk'][i],[50,40,35,60][i]))}
-  const a=ad('a',W,'Run',34,'Legs were heavy but I got out the door'),b=ad('b',W,'Bike',52,'New loop by the river');if(n>1)ad('a',add(W,1),'Weights',45);if(n>0)ad('b',add(T,-1),'Swim',30,'Forgot my phone at home',{type:'promise',status:'wait'});
+  for(let w=-18;w<0;w++){const m=add(W,w*7);[0,2,5].forEach((d,i)=>ad('a',add(m,d),['Run','Weights','Yoga'][i],[32,45,30][i]+(w*w*(i+3))%17));[0,1,3,6].slice(0,w===-5||w===-12?2:w===-1?3:4).forEach((d,i)=>ad('b',add(m,d),['Bike','Weights','Swim','Walk'][i],[50,40,35,60][i]))}
+  const a=ad('a',W,'Run',34,'Legs were heavy but I got out the door'),b=ad('b',W,'Bike',52,'New loop by the river');if(n>0)ad('a',add(W,1),'Weights',45);ad('b',add(W,-1),'Swim',30,'Forgot my phone at home',{type:'promise',status:'wait'});
   S.comments={c1:{id:'c1',post:b,by:'a',text:'Take me next time',at:1}};S.reacts={r1:{post:a,by:'b',e:'🔥'}};S.nudges={'b~a':{from:'b',to:'a',msg:'I went. Your turn.',at:1}};
-  S.treats={t:{id:'t',title:'Weekend cabin trip',target:6,from:add(W,-28),at:1}};S.crew={main:{name:'Sam and Alex'}}}
+  S.treats={t:{id:'t',title:'Weekend cabin trip',target:6,from:add(W,-28),at:1}};S.crew={main:{name:'Sam and Alex'}};S.paid={[add(W,-84)+'~b']:{by:'a',at:1}}}
 
 /* ---------- start: listen to the crew's shared data ---------- */
 const hot=window.claude?.hot;
